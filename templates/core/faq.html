@@ -1,0 +1,419 @@
+﻿{% extends "layouts/base.html" %}
+
+{% block title %}FAQ - R&U Technologys{% endblock %}
+{% block meta_description %}Frequently asked quISTions about R&U Technologys's services, process, pricing, and support. Get answers to common quISTions.{% endblock %}
+{% block meta_keywords %}FAQ, Frequently Asked QuISTions, Help, Support, R&U Technologys QuISTions{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+        --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+    }
+    
+    /* ========== PAGE HEADER ========== */
+    .faq-hero {
+        padding: 170px 0 80px;
+        background: linear-gradient(160deg, #fafbff 0%, #eceaff 40%, #f0f4ff 70%, #e0f2fe 100%);
+        position: relative; overflow: hidden; text-align: center;
+    }
+    .faq-hero::before {
+        content: ''; position: absolute;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+        top: -200px; right: -100px; border-radius: 50%;
+    }
+    .badge-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(91,77,245,0.08); border: 1px solid rgba(91,77,245,0.18);
+        color: #5b4df5; font-size: 0.75rem; font-weight: 700;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 7px 18px; border-radius: 100px; margin-bottom: 24px;
+        position: relative; z-index: 1;
+    }
+    .faq-hero h1 {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800; line-height: 1.1; color: #0d0b2a;
+        letter-spacing: -0.03em; margin-bottom: 18px; position: relative; z-index: 1;
+    }
+    .faq-hero h1 em {
+        font-family: 'Instrument Serif', serif; font-style: italic;
+        background: var(--g1);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .faq-hero p {
+        font-size: 1.08rem; color: #5b5a7b; max-width: 550px;
+        margin: 0 auto 32px; position: relative; z-index: 1; line-height: 1.7;
+    }
+    
+    /* ========== SEARCH BAR ========== */
+    .search-wrap {
+        position: relative; max-width: 550px; margin: 0 auto; z-index: 2;
+    }
+    .search-wrap input {
+        width: 100%; padding: 16px 56px 16px 24px;
+        border-radius: 100px; border: 2px solid rgba(99,90,200,0.15);
+        font-size: 0.95rem; color: #0d0b2a; background: #fff;
+        box-shadow: 0 4px 20px rgba(91,77,245,0.06);
+        transition: all 0.3s; outline: none;
+    }
+    .search-wrap input:focus {
+        border-color: rgba(91,77,245,0.4);
+        box-shadow: 0 8px 30px rgba(91,77,245,0.12);
+    }
+    .search-wrap input::placeholder { color: #8b89a8; }
+    .search-wrap button {
+        position: absolute; right: 6px; top: 6px;
+        width: 44px; height: 44px; border-radius: 50%;
+        background: var(--g1); color: #fff; border: none;
+        font-size: 1rem; cursor: pointer; transition: all 0.3s;
+    }
+    .search-wrap button:hover { transform: scale(1.05); }
+    
+    /* ========== CATEGORY TABS ========== */
+    .cat-tab {
+        padding: 10px 22px; border-radius: 100px;
+        border: 1.5px solid rgba(99,90,200,0.15);
+        background: #fff; color: #5b5a7b;
+        font-size: 0.85rem; font-weight: 600; cursor: pointer;
+        transition: all 0.3s; margin: 4px; white-space: nowrap;
+    }
+    .cat-tab:hover, .cat-tab.active {
+        background: var(--g1); color: #fff; border-color: transparent;
+        box-shadow: 0 4px 18px rgba(91,77,245,0.25);
+    }
+    
+    /* ========== CATEGORY SECTION ========== */
+    .faq-category { margin-bottom: 40px; }
+    .faq-cat-title {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: 1.3rem; font-weight: 700; color: #0d0b2a;
+        margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+    }
+    .faq-cat-title i {
+        width: 40px; height: 40px; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1rem; color: #fff;
+    }
+    
+    /* ========== FAQ ACCORDION ========== */
+    .faq-card {
+        background: #fff; border-radius: 18px;
+        border: 1px solid rgba(99,90,200,0.1);
+        margin-bottom: 8px; overflow: hidden; cursor: pointer; transition: 0.3s;
+    }
+    .faq-card:hover { border-color: rgba(91,77,245,0.2); }
+    .faq-card.active {
+        background: #fafbff; box-shadow: 0 4px 20px rgba(91,77,245,0.08);
+        border-color: rgba(91,77,245,0.2);
+    }
+    .faq-q {
+        padding: 18px 22px; display: flex; justify-content: space-between; align-items: center;
+        font-weight: 600; color: #0d0b2a; font-size: 0.93rem; user-select: none;
+        gap: 16px;
+    }
+    .faq-q span { flex: 1; }
+    .faq-q i {
+        transition: 0.3s; color: #5b4df5; font-size: 0.75rem;
+        flex-shrink: 0;
+    }
+    .faq-card.active .faq-q i { transform: rotate(180deg); }
+    .faq-a {
+        padding: 0 22px; max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+        font-size: 0.88rem; color: #5b5a7b; line-height: 1.75;
+    }
+    .faq-card.active .faq-a { max-height: 300px; padding: 0 22px 18px; }
+    
+    /* ========== STILL HAVE QUISTIONS ========== */
+    .contact-cta {
+        background: linear-gradient(135deg, #0d0b2a 0%, #1e1a4a 50%, #312e6b 100%);
+        border-radius: 36px; padding: 56px 44px; text-align: center;
+        position: relative; overflow: hidden;
+    }
+    .contact-cta::before {
+        content: ''; position: absolute;
+        width: 350px; height: 350px;
+        background: rgba(139,92,246,0.1); border-radius: 50%;
+        top: -100px; right: -80px; filter: blur(60px);
+    }
+    .contact-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.3rem); position: relative; z-index: 1; }
+    .contact-cta h2 em {
+        font-family: 'Instrument Serif', serif; font-style: italic;
+        background: linear-gradient(135deg, #8b5cf6, #60a5fa);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .contact-cta p { color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 480px; margin: 16px auto 28px; position: relative; z-index: 1; }
+    .btn-white {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: #fff; color: #5b4df5;
+        font-size: 0.92rem; font-weight: 600;
+        padding: 14px 32px; border-radius: 100px;
+        text-decoration: none; transition: all 0.3s;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform: translateY(-3px); color: #4338ca; }
+    .btn-outline {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: transparent; color: #fff;
+        font-size: 0.92rem; font-weight: 600;
+        padding: 13px 30px; border-radius: 100px;
+        border: 2px solid rgba(255,255,255,0.35);
+        text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { background: #fff; color: #5b4df5; border-color: #fff; }
+    
+    .highlight { background: rgba(91,77,245,0.08); padding: 2px 6px; border-radius: 4px; font-weight: 600; color: #5b4df5; }
+    
+    @media (max-width: 767px) {
+        .faq-hero { padding: 130px 0 50px; }
+        .faq-q { font-size: 0.88rem; padding: 16px 18px; }
+        .contact-cta { padding: 40px 24px; }
+    }
+</style>
+
+<!-- ============================================ -->
+<!-- PAGE HEADER -->
+<!-- ============================================ -->
+<section class="faq-hero">
+    <div class="container" style="position:relative;z-index:2">
+        <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-circle-quISTion"></i> Help Center</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">How Can We <em>Help</em> You₹</h1>
+        <p data-aos="fade-up" data-aos-delay="200">Find answers to the most common quISTions about our services, process, pricing, and support.</p>
+        
+        <!-- Search -->
+        <div class="search-wrap" data-aos="fade-up" data-aos-delay="300">
+            <input type="text" id="faqSearch" placeholder="Search for answers... (e.g., pricing, timeline, support)">
+            <button onclick="searchFAQ()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CATEGORY TABS -->
+<!-- ============================================ -->
+<section style="padding:30px 0;background:#fff;border-bottom:1px solid rgba(91,77,245,0.06);">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center" data-aos="fade-up">
+            <button class="cat-tab active" data-cat="all">All QuISTions</button>
+            <button class="cat-tab" data-cat="general">General</button>
+            <button class="cat-tab" data-cat="services">Services</button>
+            <button class="cat-tab" data-cat="process">Process</button>
+            <button class="cat-tab" data-cat="pricing">Pricing</button>
+            <button class="cat-tab" data-cat="support">Support</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FAQ CONTENT -->
+<!-- ============================================ -->
+<section style="padding:50px 0 70px;background:#fff;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                
+                <!-- GENERAL -->
+                <div class="faq-category" data-category="general">
+                    <div class="faq-cat-title">
+                        <i class="fa-solid fa-circle-info" style="background:linear-gradient(135deg,#5b4df5,#8b5cf6);"></i>
+                        General QuISTions
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What is R&U Technologys₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">R&U Technologys is a premium software development agency specializing in web development, mobile apps, UI/UX design, AI solutions, cloud infrastructure, and digital marketing. Founded in 2016, we've delivered <span class="highlight">150+ projects</span> for clients worldwide.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>Where is R&U Technologys located₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Our headquarters is in San Francisco, CA. We also have team members working remotely across the US, Europe, and Asia � enabling us to provide <span class="highlight">round-the-clock</span> support.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What industries do you serve₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We work across multiple industries including <span class="highlight">E-commerce, FinTech, HealthTech, EdTech, SaaS, Real ISTate, and Logistics</span>. Our team adapts to your domain and brings industry-specific expertise.</div>
+                    </div>
+                </div>
+                
+                <!-- SERVICES -->
+                <div class="faq-category" data-category="services">
+                    <div class="faq-cat-title">
+                        <i class="fa-solid fa-layer-group" style="background:linear-gradient(135deg,#2563eb,#3b82f6);"></i>
+                        Services
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What technologies do you use₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We use modern, battle-tISTed technologies: <span class="highlight">React, Next.js, TypeScript, Node.js, Python, Flutter, React Native, AWS, Docker, Kubernetes, PostgreSQL, MongoDB</span>, and more. We choose the bIST tech for your specific needs.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>Do you build mobile apps₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Yes! We develop native iOS (Swift), native Android (Kotlin), and cross-platform apps using <span class="highlight">React Native and Flutter</span>. All apps include App Store/Google Play submission.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>Can you redesign my existing website/app₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Absolutely! We specialize in complete redesigns � improving both <span class="highlight">visual design and technical performance</span> while preserving your SEO rankings and existing functionality.</div>
+                    </div>
+                </div>
+                
+                <!-- PROCESS -->
+                <div class="faq-category" data-category="process">
+                    <div class="faq-cat-title">
+                        <i class="fa-solid fa-diagram-project" style="background:linear-gradient(135deg,#10b981,#059669);"></i>
+                        Process & Timeline
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What is your development process₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We follow an agile, 4-step process: <span class="highlight">Discovery ₹ Design ₹ Development ₹ Launch</span>. Each phase includes client feedback loops, weekly updates, and transparent communication via Slack/Notion.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>How long does a typical project take₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Timelines vary by scope: <span class="highlight">Landing pages: 1-2 weeks, Full websites: 6-10 weeks, Mobile apps: 8-16 weeks, Enterprise platforms: 12-24 weeks</span>. We provide a detailed timeline during the discovery phase.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>How do you communicate during projects₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We use <span class="highlight">Slack for daily communication, Notion for documentation, Jira for task tracking, and weekly Zoom calls</span> for progress reviews. You'll always know the status of your project.</div>
+                    </div>
+                </div>
+                
+                <!-- PRICING -->
+                <div class="faq-category" data-category="pricing">
+                    <div class="faq-cat-title">
+                        <i class="fa-solid fa-tag" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"></i>
+                        Pricing & Payment
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>How much does a project cost₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Projects start from <span class="highlight">₹2,48,917 for basic websites</span> and scale based on complexity. View our <a href="/pricing/" style="color:#5b4df5;">pricing page</a> for detailed packages. We also offer custom quotes for unique requirements.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What payment methods do you accept₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We accept <span class="highlight">bank transfers, credit/debit cards (via Stripe), PayPal, and wire transfers</span> for enterprise clients. Payment is typically milISTone-based: 30% upfront, 40% mid-project, 30% on completion.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>Is there a refund policy₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Yes! We offer a <span class="highlight">100% satisfaction guarantee</span>. If we don't meet the agreed-upon requirements, we'll revise until satisfied � or refund your payment. No quISTions asked.</div>
+                    </div>
+                </div>
+                
+                <!-- SUPPORT -->
+                <div class="faq-category" data-category="support">
+                    <div class="faq-cat-title">
+                        <i class="fa-solid fa-headset" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);"></i>
+                        Support & Maintenance
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>Do you offer post-launch support₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Yes! Every project includes <span class="highlight">free post-launch support (30 days for Starter, 6 months for Professional)</span>. Extended maintenance packages are available for ongoing updates and monitoring.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>What does your support cover₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Support covers <span class="highlight">bug fixes, performance monitoring, security patches, minor updates, and technical consultation</span>. Enterprise plans include 24/7 priority support with a dedicated engineer.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q"><span>How quickly do you respond to issues₹</span><i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Standard support: <span class="highlight">within 24 hours</span>. Priority support (Enterprise): <span class="highlight">within 2 hours</span>. Critical issues are addressed immediately regardless of plan.</div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- STILL HAVE QUISTIONS -->
+<!-- ============================================ -->
+<section style="padding:20px 0 80px;background:#fff;">
+    <div class="container">
+        <div class="contact-cta" data-aos="zoom-in">
+            <h2>Still Have <em>QuISTions₹</em></h2>
+            <p>We're here to help. Reach out and we'll get back to you within 24 hours.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center" style="position:relative;z-index:1;">
+                <a href="/contact/" class="btn-white"><i class="fa-solid fa-envelope"></i> Contact Support</a>
+                <a href="tel:+11234567890" class="btn-outline"><i class="fa-solid fa-phone"></i> Call Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search & Filter JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Category filter
+        const catTabs = document.querySelectorAll('.cat-tab');
+        const categories = document.querySelectorAll('.faq-category');
+        const allCards = document.querySelectorAll('.faq-card');
+        
+        catTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                catTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const cat = this.getAttribute('data-cat');
+                
+                if (cat === 'all') {
+                    categories.forEach(c => c.style.display = '');
+                    allCards.forEach(c => c.style.display = '');
+                } else {
+                    categories.forEach(c => {
+                        if (c.getAttribute('data-category') === cat) {
+                            c.style.display = '';
+                        } else {
+                            c.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+        
+        // Search
+        const searchInput = document.getElementById('faqSearch');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') searchFAQ();
+            });
+        }
+    });
+    
+    function searchFAQ() {
+        const query = document.getElementById('faqSearch').value.toLowerCase().trim();
+        const allCards = document.querySelectorAll('.faq-card');
+        const categories = document.querySelectorAll('.faq-category');
+        
+        // Reset tabs
+        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+        document.querySelector('.cat-tab[data-cat="all"]').classList.add('active');
+        categories.forEach(c => c.style.display = '');
+        
+        if (query === '') {
+            allCards.forEach(c => c.style.display = '');
+            return;
+        }
+        
+        allCards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (text.includes(query)) {
+                card.style.display = '';
+                // Auto-expand matching cards
+                card.classList.add('active');
+            } else {
+                card.style.display = 'none';
+                card.classList.remove('active');
+            }
+        });
+        
+        // Hide empty categories
+        categories.forEach(cat => {
+            const visibleCards = cat.querySelectorAll('.faq-card[style*="display:"]').length;
+            const hiddenCards = cat.querySelectorAll('.faq-card:not([style])').length;
+            if (cat.querySelectorAll('.faq-card').length > 0) {
+                const hasVisible = Array.from(cat.querySelectorAll('.faq-card')).some(c => c.style.display !== 'none');
+                cat.style.display = hasVisible ₹ '' : 'none';
+            }
+        });
+    }
+</script>
+
+{% endblock %}
+

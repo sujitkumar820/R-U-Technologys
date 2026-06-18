@@ -1,0 +1,101 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Details — R&U Technologys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+            --ink: #0d0b2a; --muted: #5b5a7b; --light: #8b89a8;
+            --snow: #fafbff; --white: #fff;
+            --fh: 'Bricolage Grotesque', sans-serif; --fi: 'Instrument Serif', serif; --fb: 'DM Sans', sans-serif;
+            --radius-lg: 24px; --radius-full: 9999px;
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        body { font-family:var(--fb);color:var(--muted);background:var(--white); }
+        h1,h2,h3 { font-family:var(--fh);color:var(--ink); }
+        .page-header {
+            padding:170px 0 60px;
+            background:linear-gradient(160deg,#fafbff,#eceaff,#f0f4ff,#e0f2fe);
+            text-align:center;
+        }
+        .page-header h1 { font-size:clamp(2rem,4vw,2.8rem);font-weight:800; }
+        .page-header h1 em { font-family:var(--fi);font-style:italic;background:var(--g1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .btn-grad {
+            display:inline-flex;align-items:center;gap:8px;
+            background:var(--g1);color:#fff;font-size:.9rem;font-weight:600;
+            padding:12px 28px;border-radius:var(--radius-full);
+            text-decoration:none;box-shadow:0 8px 24px rgba(91,77,245,.25);
+            transition:all .3s;
+        }
+        .btn-grad:hover {transform:translateY(-3px);box-shadow:0 14px 35px rgba(91,77,245,.4);color:#fff;}
+        .detail-card { background:var(--white);border-radius:var(--radius-lg);padding:32px;border:1px solid rgba(99,90,200,.1);box-shadow:0 4px 20px rgba(0,0,0,.04); }
+        .tag { display:inline-block;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:var(--radius-full);margin:4px; }
+        .tag-green { background:rgba(16,185,129,.1);color:#059669; }
+        .tag-purple { background:rgba(99,102,241,.1);color:#6366f1; }
+        .tag-orange { background:rgba(245,158,11,.1);color:#d97706; }
+        @media (max-width:767px) { .page-header { padding:130px 0 40px; } }
+    </style>
+</head>
+<body>
+    {% include 'partials/header.html' %}
+
+    <section class="page-header">
+        <div class="container">
+            <h1 data-aos="fade-up">Senior React <em>Developer</em></h1>
+        </div>
+    </section>
+
+    <section style="padding:30px 0 80px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="detail-card">
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <span><i class="fa-solid fa-location-dot" style="color:#5b4df5;"></i> Remote / San Francisco</span>
+                            <span><i class="fa-solid fa-rupee-sign" style="color:#5b4df5;"></i> ₹99,60,000 - ₹1,32,80,000</span>
+                            <span><i class="fa-solid fa-clock" style="color:#5b4df5;"></i> Full Time</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="tag tag-green">React</span>
+                            <span class="tag tag-purple">TypeScript</span>
+                            <span class="tag tag-orange">Next.js</span>
+                            <span class="tag tag-purple">Node.js</span>
+                        </div>
+                        <h3 style="margin-bottom:14px;">About the Role</h3>
+                        <p style="line-height:1.8;margin-bottom:20px;">We're looking for a Senior React Developer to build scalable web applications for Fortune 500 clients. You'll work with a team of 25+ experts, using React, Next.js, TypeScript, and modern tooling.</p>
+                        <h3 style="margin-bottom:14px;">Responsibilities</h3>
+                        <ul style="padding-left:18px;margin-bottom:20px;line-height:1.8;">
+                            <li>Architect and develop complex front-end applications</li>
+                            <li>Mentor junior developers and conduct code reviews</li>
+                            <li>Collaborate with designers and backend engineers</li>
+                            <li>Optimize performance and ensure 90+ Lighthouse scores</li>
+                        </ul>
+                        <h3 style="margin-bottom:14px;">Requirements</h3>
+                        <ul style="padding-left:18px;margin-bottom:24px;line-height:1.8;">
+                            <li>5+ years of React experience</li>
+                            <li>Strong TypeScript skills</li>
+                            <li>Experience with Next.js and SSR</li>
+                            <li>Excellent communication skills</li>
+                        </ul>
+                        <a href="/careers/apply-job/" class="btn-grad"><i class="fa-solid fa-paper-plane"></i> Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({duration:700,once:true,offset:50});</script>
+</body>
+</html>
+
+

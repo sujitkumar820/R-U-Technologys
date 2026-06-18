@@ -1,0 +1,493 @@
+﻿{% extends "layouts/base.html" %}
+
+{% block title %}Our Team - R&U Technologys{% endblock %}
+{% block meta_description %}Meet the talented team behind R&U Technologys � developers, designers, project managers, and AI specialists.{% endblock %}
+{% block meta_keywords %}R&U Technologys Team, Developers, Designers, Engineers, Project Managers{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+        --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+    }
+    
+    /* ========== PAGE HEADER ========== */
+    .team-hero {
+        padding: 170px 0 80px;
+        background: linear-gradient(160deg, #fafbff 0%, #eceaff 40%, #f0f4ff 70%, #e0f2fe 100%);
+        position: relative; overflow: hidden; text-align: center;
+    }
+    .team-hero::before {
+        content: ''; position: absolute;
+        width: 500px; height: 500px;
+        background: radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%);
+        top: -200px; right: -100px; border-radius: 50%;
+    }
+    .team-hero .badge-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(91,77,245,0.08); border: 1px solid rgba(91,77,245,0.18);
+        color: #5b4df5; font-size: 0.75rem; font-weight: 700;
+        letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 7px 18px; border-radius: 100px; margin-bottom: 24px;
+        position: relative; z-index: 1;
+    }
+    .team-hero h1 {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 800; line-height: 1.1; color: #0d0b2a;
+        letter-spacing: -0.03em; margin-bottom: 18px; position: relative; z-index: 1;
+    }
+    .team-hero h1 em {
+        font-family: 'Instrument Serif', serif; font-style: italic;
+        background: var(--g1);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .team-hero p {
+        font-size: 1.08rem; color: #5b5a7b; max-width: 550px;
+        margin: 0 auto; position: relative; z-index: 1; line-height: 1.7;
+    }
+    
+    /* ========== FILTER BUTTONS ========== */
+    .filter-btn {
+        padding: 10px 22px; border-radius: 100px;
+        border: 1.5px solid rgba(99,90,200,0.18);
+        background: #fff; color: #5b5a7b;
+        font-size: 0.85rem; font-weight: 600; cursor: pointer;
+        transition: all 0.3s; margin: 4px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+        background: var(--g1); color: #fff; border-color: transparent;
+        box-shadow: 0 4px 18px rgba(91,77,245,0.25);
+    }
+    
+    /* ========== TEAM CARDS ========== */
+    .team-card {
+        background: #fff; border-radius: 26px; overflow: hidden;
+        border: 1px solid rgba(99,90,200,0.13);
+        transition: all 0.4s; height: 100%;
+    }
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 70px rgba(91,77,245,0.15);
+    }
+    .team-img-wrap {
+        height: 280px; overflow: hidden; position: relative;
+    }
+    .team-img-wrap img {
+        width: 100%; height: 100%; object-fit: cover;
+        transition: transform 0.5s;
+    }
+    .team-card:hover .team-img-wrap img { transform: scale(1.08); }
+    
+    /* Overlay on hover */
+    .team-overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, transparent 40%, rgba(13,11,42,0.85) 100%);
+        display: flex; align-items: flex-end; justify-content: center;
+        padding: 24px; opacity: 0; transition: opacity 0.4s;
+    }
+    .team-card:hover .team-overlay { opacity: 1; }
+    .team-overlay-socials { display: flex; gap: 8px; }
+    .team-overlay-socials a {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(255,255,255,0.15); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.9rem; text-decoration: none;
+        transition: all 0.3s; backdrop-filter: blur(4px);
+    }
+    .team-overlay-socials a:hover {
+        background: #fff; color: #5b4df5; transform: translateY(-3px);
+    }
+    
+    .team-body { padding: 24px; text-align: center; }
+    .team-body h4 { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+    .team-role {
+        display: inline-block; font-size: 0.78rem; font-weight: 600;
+        color: #5b4df5; background: rgba(91,77,245,0.07);
+        padding: 4px 14px; border-radius: 100px; margin-bottom: 12px;
+    }
+    .team-body p { font-size: 0.85rem; color: #5b5a7b; line-height: 1.6; margin-bottom: 14px; }
+    .team-skills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .skill-tag {
+        font-size: 0.7rem; font-weight: 600; color: #5b4df5;
+        background: rgba(91,77,245,0.06); padding: 4px 10px;
+        border-radius: 100px;
+    }
+    
+    /* ========== STATS BANNER ========== */
+    .stats-banner {
+        background: var(--g1); border-radius: 36px;
+        padding: 50px 40px; text-align: center;
+    }
+    .stats-banner .stat-item { padding: 10px; }
+    .stats-banner .stat-num {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: 2.6rem; font-weight: 800; color: #fff; line-height: 1;
+    }
+    .stats-banner .stat-lbl { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 6px; }
+    
+    /* ========== JOIN CTA ========== */
+    .join-cta {
+        background: linear-gradient(135deg, #0d0b2a 0%, #1e1a4a 50%, #312e6b 100%);
+        border-radius: 36px; padding: 56px 44px; text-align: center;
+        position: relative; overflow: hidden;
+    }
+    .join-cta::before {
+        content: ''; position: absolute;
+        width: 350px; height: 350px;
+        background: rgba(139,92,246,0.1); border-radius: 50%;
+        top: -100px; right: -80px; filter: blur(60px);
+    }
+    .join-cta h2 { color: #fff; font-size: clamp(1.7rem, 3.5vw, 2.4rem); position: relative; z-index: 1; }
+    .join-cta h2 em {
+        font-family: 'Instrument Serif', serif; font-style: italic;
+        background: linear-gradient(135deg, #8b5cf6, #60a5fa);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .join-cta p { color: rgba(255,255,255,0.55); font-size: 1rem; max-width: 480px; margin: 16px auto 28px; position: relative; z-index: 1; }
+    .btn-white {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: #fff; color: #5b4df5;
+        font-size: 0.92rem; font-weight: 600;
+        padding: 14px 32px; border-radius: 100px;
+        text-decoration: none; transition: all 0.3s;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform: translateY(-3px); color: #4338ca; }
+    .btn-outline {
+        display: inline-flex; align-items: center; gap: 9px;
+        background: transparent; color: #fff;
+        font-size: 0.92rem; font-weight: 600;
+        padding: 13px 30px; border-radius: 100px;
+        border: 2px solid rgba(255,255,255,0.35);
+        text-decoration: none; transition: all 0.3s;
+    }
+    .btn-outline:hover { background: #fff; color: #5b4df5; border-color: #fff; }
+    
+    @media (max-width: 767px) {
+        .team-hero { padding: 130px 0 50px; }
+        .team-img-wrap { height: 240px; }
+        .stats-banner { padding: 36px 24px; }
+        .join-cta { padding: 40px 24px; }
+    }
+</style>
+
+<!-- ============================================ -->
+<!-- PAGE HEADER -->
+<!-- ============================================ -->
+<section class="team-hero">
+    <div class="container" style="position:relative;z-index:2">
+        <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-users"></i> Our Team</div>
+        <h1 data-aos="fade-up" data-aos-delay="100">Meet the <em>Experts</em> Behind R&U Technologys</h1>
+        <p data-aos="fade-up" data-aos-delay="200">A diverse team of developers, designers, strategists, and innovators � united by a passion for creating exceptional digital products.</p>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FILTERS -->
+<!-- ============================================ -->
+<section style="padding:30px 0;background:#fff;border-bottom:1px solid rgba(91,77,245,0.06);">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center" data-aos="fade-up">
+            <button class="filter-btn active" data-filter="all">All Team</button>
+            <button class="filter-btn" data-filter="engineering">Engineering</button>
+            <button class="filter-btn" data-filter="design">Design</button>
+            <button class="filter-btn" data-filter="management">Management</button>
+            <button class="filter-btn" data-filter="ai">AI & Data</button>
+            <button class="filter-btn" data-filter="devops">DevOps</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- TEAM GRID -->
+<!-- ============================================ -->
+<section style="padding:70px 0 50px;background:#fff;">
+    <div class="container">
+        <div class="row g-4" id="teamGrid">
+            
+            <!-- Team Member 1 - Engineering -->
+            <div class="col-lg-4 col-md-6" data-category="engineering" data-aos="fade-up">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2₹w=400&h=400&fit=crop&auto=format&q=80" alt="Sarah Johnson" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Sarah Johnson</h4>
+                        <div class="team-role">Lead Developer</div>
+                        <p>8+ years building scalable web applications with React, Node.js & TypeScript.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">React</span><span class="skill-tag">Node.js</span><span class="skill-tag">TypeScript</span><span class="skill-tag">AWS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 2 - Engineering -->
+            <div class="col-lg-4 col-md-6" data-category="engineering" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e₹w=400&h=400&fit=crop&auto=format&q=80" alt="James Foster" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-brands fa-stack-overflow"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>James Foster</h4>
+                        <div class="team-role">Full Stack Developer</div>
+                        <p>Expert in React, Next.js & Python � building performant applications at scale.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Next.js</span><span class="skill-tag">Python</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Docker</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 3 - Engineering -->
+            <div class="col-lg-4 col-md-6" data-category="engineering" data-aos="fade-up" data-aos-delay="200">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e₹w=400&h=400&fit=crop&auto=format&q=80" alt="David Kim" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-brands fa-docker"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>David Kim</h4>
+                        <div class="team-role">DevOps Engineer</div>
+                        <p>AWS & Kubernetes specialist ensuring 99.99% uptime for critical systems.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">AWS</span><span class="skill-tag">K8s</span><span class="skill-tag">Docker</span><span class="skill-tag">Terraform</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 4 - Design -->
+            <div class="col-lg-4 col-md-6" data-category="design" data-aos="fade-up" data-aos-delay="0">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d₹w=400&h=400&fit=crop&auto=format&q=80" alt="Michael Chen" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+                                <a href="#"><i class="fa-brands fa-behance"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Michael Chen</h4>
+                        <div class="team-role">Senior UX/UI Designer</div>
+                        <p>Creative designer crafting intuitive interfaces that delight users across platforms.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Figma</span><span class="skill-tag">Sketch</span><span class="skill-tag">Prototyping</span><span class="skill-tag">Design Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 5 - Design -->
+            <div class="col-lg-4 col-md-6" data-category="design" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80₹w=400&h=400&fit=crop&auto=format&q=80" alt="Aisha Patel" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+                                <a href="#"><i class="fa-solid fa-globe"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Aisha Patel</h4>
+                        <div class="team-role">UI Designer</div>
+                        <p>Pixel-perfect interfaces with a keen eye for typography, color, and micro-interactions.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Figma</span><span class="skill-tag">Adobe XD</span><span class="skill-tag">Framer</span><span class="skill-tag">Illustrator</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 6 - Management -->
+            <div class="col-lg-4 col-md-6" data-category="management" data-aos="fade-up" data-aos-delay="0">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956₹w=400&h=400&fit=crop&auto=format&q=80" alt="Emily Rodriguez" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                                <a href="#"><i class="fa-solid fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Emily Rodriguez</h4>
+                        <div class="team-role">Senior Project Manager</div>
+                        <p>Ensuring seamless delivery with agile methodology and outstanding client satisfaction.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Agile</span><span class="skill-tag">Scrum</span><span class="skill-tag">Jira</span><span class="skill-tag">Notion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 7 - AI -->
+            <div class="col-lg-4 col-md-6" data-category="ai" data-aos="fade-up" data-aos-delay="0">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a₹w=400&h=400&fit=crop&auto=format&q=80" alt="Lisa Patel" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-solid fa-brain"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Lisa Patel</h4>
+                        <div class="team-role">AI/ML Specialist</div>
+                        <p>Building intelligent solutions with TensorFlow, PyTorch & cutting-edge ML models.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Python</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span><span class="skill-tag">NLP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 8 - AI -->
+            <div class="col-lg-4 col-md-6" data-category="ai" data-aos="fade-up" data-aos-delay="100">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7₹w=400&h=400&fit=crop&auto=format&q=80" alt="Ryan Mitchell" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-solid fa-robot"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Ryan Mitchell</h4>
+                        <div class="team-role">Data Scientist</div>
+                        <p>Turning complex data into actionable insights with advanced analytics & ML pipelines.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Python</span><span class="skill-tag">R</span><span class="skill-tag">Spark</span><span class="skill-tag">SQL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Team Member 9 - DevOps -->
+            <div class="col-lg-4 col-md-6" data-category="devops" data-aos="fade-up" data-aos-delay="0">
+                <div class="team-card">
+                    <div class="team-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef₹w=400&h=400&fit=crop&auto=format&q=80" alt="Alex Turner" width="400" height="400" loading="lazy">
+                        <div class="team-overlay">
+                            <div class="team-overlay-socials">
+                                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fa-brands fa-github"></i></a>
+                                <a href="#"><i class="fa-brands fa-aws"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-body">
+                        <h4>Alex Turner</h4>
+                        <div class="team-role">Cloud Architect</div>
+                        <p>Designing scalable cloud infrastructure with AWS, GCP & Azure expertise.</p>
+                        <div class="team-skills">
+                            <span class="skill-tag">AWS</span><span class="skill-tag">GCP</span><span class="skill-tag">Azure</span><span class="skill-tag">CI/CD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- STATS BANNER -->
+<!-- ============================================ -->
+<section style="padding:50px 0 70px;background:#fafbff;">
+    <div class="container">
+        <div class="stats-banner" data-aos="fade-up">
+            <div class="row g-3">
+                <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">25+</div><div class="stat-lbl">Team Members</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">8+</div><div class="stat-lbl">Avg Experience</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">15+</div><div class="stat-lbl">Countries Served</div></div></div>
+                <div class="col-6 col-md-3"><div class="stat-item"><div class="stat-num">12</div><div class="stat-lbl">Industry Awards</div></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================ -->
+<!-- JOIN CTA -->
+<!-- ============================================ -->
+<section style="padding:20px 0 80px;background:#fafbff;">
+    <div class="container">
+        <div class="join-cta" data-aos="zoom-in">
+            <h2>Want to Join <em>Our Team₹</em></h2>
+            <p>We're always looking for talented individuals who share our passion for technology and innovation.</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center" style="position:relative;z-index:1;">
+                <a href="/careers/" class="btn-white"><i class="fa-solid fa-briefcase"></i> View Open Positions</a>
+                <a href="/contact/" class="btn-outline"><i class="fa-solid fa-paper-plane"></i> Send Your Resume</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Filter JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const teamCards = document.querySelectorAll('#teamGrid > [data-category]');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Update active state
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                teamCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = '';
+                        setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'scale(1)'; }, 50);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.95)';
+                        setTimeout(() => { card.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+{% endblock %}
+

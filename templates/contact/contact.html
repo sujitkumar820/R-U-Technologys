@@ -1,0 +1,250 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact R&U Technologys — Get in touch for web development, mobile apps, UI/UX design, AI solutions. Free consultation.">
+    <title>Contact Us — R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+            --ink: #0d0b2a; --ink2: #1e1a4a; --muted: #5b5a7b; --light: #8b89a8;
+            --border: rgba(99,90,200,0.13); --border2: rgba(99,90,200,0.22);
+            --white: #fff; --snow: #fafbff; --lavender: #f4f2ff;
+            --s1: 0 2px 12px rgba(91,77,245,.08); --s2: 0 8px 40px rgba(91,77,245,.13);
+            --s3: 0 20px 70px rgba(91,77,245,.17); --s4: 0 32px 100px rgba(91,77,245,.22);
+            --r1: 10px; --r2: 18px; --r3: 26px; --r4: 36px;
+            --fh: 'Bricolage Grotesque', sans-serif; --fi: 'Instrument Serif', serif; --fb: 'DM Sans', sans-serif;
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--fb);color:var(--muted);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased; }
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#f0f0ff; } ::-webkit-scrollbar-thumb { background:linear-gradient(#8b5cf6,#5b4df5);border-radius:10px; }
+        h1,h2,h3,h4,h5,h6 { font-family:var(--fh);color:var(--ink); }
+        
+        .badge-pill { display:inline-flex;align-items:center;gap:7px;background:rgba(91,77,245,.08);border:1px solid rgba(91,77,245,.18);color:#5b4df5;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px; }
+        .sec-title { font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.025em; }
+        .sec-title em { font-family:var(--fi);font-style:italic;font-weight:400;background:var(--g1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        
+        .btn-grad { display:inline-flex;align-items:center;gap:9px;background:var(--g1);color:#fff;font-family:var(--fb);font-size:.92rem;font-weight:600;padding:14px 32px;border-radius:100px;border:none;text-decoration:none;box-shadow:0 8px 28px rgba(91,77,245,.32);transition:all .3s;cursor:pointer; }
+        .btn-grad:hover { transform:translateY(-3px);box-shadow:0 14px 40px rgba(91,77,245,.42);color:#fff; }
+        .btn-ghost { display:inline-flex;align-items:center;gap:9px;background:white;color:var(--ink2);font-family:var(--fb);font-size:.92rem;font-weight:600;padding:13px 30px;border-radius:100px;border:1.5px solid var(--border2);text-decoration:none;box-shadow:var(--s1);transition:all .3s;cursor:pointer; }
+        .btn-ghost:hover { background:var(--lavender);border-color:rgba(91,77,245,.35);transform:translateY(-2px);box-shadow:var(--s2);color:var(--ink2); }
+        
+        /* PAGE HEADER */
+        .page-header { padding:170px 0 80px;background:linear-gradient(160deg,#fafbff,#eceaff,#f0f4ff,#e0f2fe);text-align:center;position:relative;overflow:hidden; }
+        .page-header::before { content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,.06) 0%,transparent 70%);top:-200px;right:-100px;border-radius:50%; }
+        .page-header h1 { font-family:var(--fh);font-size:clamp(2.5rem,5vw,3.5rem);font-weight:800;color:var(--ink);margin-bottom:16px;position:relative;z-index:1; }
+        .page-header h1 em { font-family:var(--fi);font-style:italic;background:var(--g1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .page-header p { font-size:1.05rem;color:var(--muted);max-width:550px;margin:0 auto;position:relative;z-index:1;line-height:1.7; }
+        
+        /* FORM */
+        .form-card { background:#fff;border-radius:30px;padding:40px 35px;border:1px solid var(--border);box-shadow:0 10px 40px rgba(91,77,245,.06); }
+        .form-control, .form-select { padding:14px 18px;border-radius:14px;border:1.5px solid rgba(99,90,200,.15);font-size:.92rem;transition:all .3s;background:#fafbff;width:100%;font-family:var(--fb);color:var(--ink); }
+        .form-control:focus, .form-select:focus { border-color:rgba(91,77,245,.4);box-shadow:0 0 0 4px rgba(91,77,245,.06);background:#fff;outline:none; }
+        .form-label { font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:6px;display:block; }
+        textarea.form-control { resize:vertical;min-height:120px; }
+        
+        /* INFO CARDS */
+        .info-card { background:#fff;border-radius:24px;padding:28px 24px;border:1px solid var(--border);transition:all .3s;display:flex;align-items:flex-start;gap:16px;height:100%; }
+        .info-card:hover { transform:translateY(-4px);box-shadow:0 12px 40px rgba(91,77,245,.1); }
+        .info-icon { width:48px;height:48px;min-width:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff; }
+        .info-text h5 { font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:4px; }
+        .info-text p { font-size:.85rem;color:var(--muted);margin:0;line-height:1.6; }
+        
+        /* OFFICE HOURS */
+        .hours-card { background:#fff;border-radius:24px;padding:28px 24px;border:1px solid var(--border);height:100%; }
+        .hours-card h5 { font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:16px; }
+        .hours-row { display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(99,90,200,.06);font-size:.85rem; }
+        .hours-row:last-child { border-bottom:none; }
+        .hours-day { color:var(--ink);font-weight:500; }
+        .hours-time { color:var(--muted); }
+        
+        /* SOCIAL */
+        .social-card { background:#fff;border-radius:24px;padding:28px 24px;border:1px solid var(--border);height:100%; }
+        .social-card h5 { font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:16px; }
+        .social-link { display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.88rem;transition:all .3s;background:#fafbff;margin-bottom:8px; }
+        .social-link:hover { background:var(--g1);color:#fff;transform:translateX(4px); }
+        .social-link i { width:20px;text-align:center; }
+        
+        /* MAP */
+        .map-wrapper { border-radius:30px;overflow:hidden;border:1px solid var(--border);box-shadow:0 10px 40px rgba(91,77,245,.06);height:300px; }
+        .map-wrapper iframe { width:100%;height:100%;border:none; }
+        
+        /* MESSAGE ALERTS */
+        .alert-success { background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.2);color:#059669;padding:14px 18px;border-radius:14px;font-size:0.9rem;font-weight:500;margin-bottom:8px; }
+        .alert-error { background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#dc2626;padding:14px 18px;border-radius:14px;font-size:0.9rem;font-weight:500;margin-bottom:8px; }
+        .alert-info { background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);color:#2563eb;padding:14px 18px;border-radius:14px;font-size:0.9rem;font-weight:500;margin-bottom:8px; }
+        .error-text { color:#dc2626;font-size:0.78rem;margin-top:4px;display:block; }
+        
+        @media (max-width:767px) {
+            .page-header { padding:130px 0 50px; }
+            .form-card { padding:28px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    {% include 'partials/header.html' %}
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container" style="position:relative;z-index:2">
+            <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-envelope"></i> Get In Touch</div>
+            <h1 data-aos="fade-up">Let's <em>Talk</em> About Your Project</h1>
+            <p data-aos="fade-up" data-aos-delay="100">Have a quISTion or ready to start₹ Fill out the form below and we'll get back to you within 24 hours.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section style="padding:60px 0 80px;">
+        <div class="container">
+            <div class="row g-5">
+                
+                <!-- LEFT - FORM -->
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="form-card">
+                        <h3 style="font-family:var(--fh);font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:8px;">Send Us a Message</h3>
+                        <p style="font-size:.9rem;color:var(--muted);margin-bottom:28px;">Free consultation · No obligation · NDA available on requIST</p>
+                        
+                        <!-- Django Messages -->
+                        {% if messages %}
+                        <div style="margin-bottom:24px;">
+                            {% for message in messages %}
+                            <div class="{% if 'success' in message.tags %}alert-success{% elif 'error' in message.tags %}alert-error{% else %}alert-info{% endif %}">
+                                <i class="fa-solid {% if 'success' in message.tags %}fa-circle-check{% elif 'error' in message.tags %}fa-circle-exclamation{% else %}fa-circle-info{% endif %} me-2"></i>
+                                {{ message }}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <form action="/contact/" method="POST" novalidate>
+                            {% csrf_token %}
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name *</label>
+                                    {{ form.name }}
+                                    {% if form.name.errors %}<span class="error-text">{{ form.name.errors.0 }}</span>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address *</label>
+                                    {{ form.email }}
+                                    {% if form.email.errors %}<span class="error-text">{{ form.email.errors.0 }}</span>{% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number</label>
+                                    {{ form.phone }}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Company</label>
+                                    {{ form.company }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Service InterISTed In *</label>
+                                    {{ form.service }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Project Budget</label>
+                                    {{ form.budget }}
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Tell Us About Your Project *</label>
+                                    {{ form.message }}
+                                    {% if form.message.errors %}<span class="error-text">{{ form.message.errors.0 }}</span>{% endif %}
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn-grad w-100 justify-content-center">
+                                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- RIGHT - INFO -->
+                <div class="col-lg-5" data-aos="fade-left">
+                    <div class="d-flex flex-column gap-4">
+                        
+                        <!-- Email -->
+                        <div class="info-card">
+                            <div class="info-icon" style="background:linear-gradient(135deg,#5b4df5,#8b5cf6);"><i class="fa-solid fa-envelope"></i></div>
+                            <div class="info-text">
+                                <h5>Email Us</h5>
+                                <p>rutechnologies27@gmail.com<br>support@rutechnologies.io</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone -->
+                        <div class="info-card">
+                            <div class="info-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fa-solid fa-phone"></i></div>
+                            <div class="info-text">
+                                <h5>Call Us</h5>
+                                <p>+91 95656 71751<br>Mon–Fri, 9am–6pm IST</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="info-card">
+                            <div class="info-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="info-text">
+                                <h5>Visit Us</h5>
+                                <p>500 Innovation Drive, Suite 200<br>San Francisco, CA 94105</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Office Hours + Social -->
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="hours-card">
+                                    <h5><i class="fa-solid fa-clock me-2" style="color:#5b4df5;"></i>Office Hours</h5>
+                                    <div class="hours-row"><span class="hours-day">Mon - Thu</span><span class="hours-time">9:00 AM – 6:00 PM</span></div>
+                                    <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">9:00 AM – 5:00 PM</span></div>
+                                    <div class="hours-row"><span class="hours-day">Sat – Sun</span><span class="hours-time">Closed</span></div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="social-card">
+                                    <h5><i class="fa-solid fa-share-nodes me-2" style="color:#5b4df5;"></i>Follow Us</h5>
+                                    <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                                    <a href="#" class="social-link"><i class="fa-brands fa-x-twitter"></i> Twitter / X</a>
+                                    <a href="#" class="social-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section style="padding:0 0 80px;">
+        <div class="container">
+            <div class="map-wrapper" data-aos="fade-up">
+                <iframe src="https://www.google.com/maps/embed₹pb=!1m18!1m12!1m3!1d3153.086555555!2d-122.4194!3d37.7749!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0xb10ed6d9b5050fa5!2s500%20Innovation%20Dr%2C%20San%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1600000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({duration:700,once:true,offset:50});</script>
+</body>
+</html>
+
+

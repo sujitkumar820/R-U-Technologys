@@ -1,0 +1,227 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R&U Technologys Terms and Conditions � Review our service terms, usage policies, and legal agreements.">
+    <title>Terms and Conditions � R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+            --ink: #0d0b2a; --muted: #5b5a7b; --light: #8b89a8;
+            --fh: 'Bricolage Grotesque', sans-serif;
+            --fi: 'Instrument Serif', serif;
+            --fb: 'DM Sans', sans-serif;
+            --border: rgba(99,90,200,0.1);
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--fb);color:var(--muted);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased; }
+        h1,h2,h3,h4 { font-family:var(--fh);color:var(--ink); }
+        
+        .page-header {
+            padding:170px 0 70px;
+            background:linear-gradient(160deg,#fef7f0,#fef2f2,#fafbff,#f0f9ff);
+            text-align:center;position:relative;overflow:hidden;
+        }
+        .page-header::before {
+            content:'';position:absolute;width:400px;height:400px;
+            background:radial-gradient(circle,rgba(249,115,22,.05) 0%,transparent 70%);
+            top:-150px;right:-80px;border-radius:50%;
+        }
+        .badge-pill {
+            display:inline-flex;align-items:center;gap:7px;
+            background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.18);
+            color:#ea580c;font-size:.72rem;font-weight:700;
+            letter-spacing:.09em;text-transform:uppercase;
+            padding:6px 16px;border-radius:100px;margin-bottom:18px;
+            position:relative;z-index:1;
+        }
+        .page-header h1 {
+            font-family:var(--fh);font-size:clamp(2.2rem,4vw,3rem);
+            font-weight:800;color:var(--ink);margin-bottom:10px;position:relative;z-index:1;
+        }
+        .page-header h1 em {
+            font-family:var(--fi);font-style:italic;
+            background:linear-gradient(135deg,#ea580c,#f97316,#ef4444);
+            -webkit-background-clip:text;background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        .page-header p { font-size:.9rem;color:var(--muted);position:relative;z-index:1; }
+        
+        .sidebar {
+            position:sticky;top:120px;
+            background:#fff;border-radius:20px;
+            padding:22px 18px;border:1px solid var(--border);
+            box-shadow:0 4px 20px rgba(249,115,22,.04);
+        }
+        .sidebar h5 {
+            font-family:var(--fh);font-size:.82rem;font-weight:700;
+            color:var(--ink);margin-bottom:14px;
+            padding-bottom:10px;border-bottom:1px solid var(--border);
+        }
+        .sidebar a {
+            display:flex;align-items:center;gap:8px;
+            padding:9px 12px;border-radius:10px;
+            font-size:.83rem;font-weight:500;color:var(--muted);
+            text-decoration:none;transition:all .2s;margin-bottom:1px;
+        }
+        .sidebar a:hover, .sidebar a.active {
+            background:rgba(249,115,22,.06);color:#ea580c;
+        }
+        .sidebar a i { width:14px;text-align:center;font-size:.65rem;color:#ea580c; }
+        
+        .content-section {
+            padding:25px 0;border-bottom:1px solid rgba(249,115,22,.06);
+        }
+        .content-section:last-child { border-bottom:none; }
+        .content-section h2 {
+            font-family:var(--fh);font-size:1.3rem;font-weight:700;
+            color:var(--ink);margin-bottom:14px;scroll-margin-top:120px;
+        }
+        .content-section h4 { font-size:.95rem;font-weight:700;color:var(--ink);margin:16px 0 6px; }
+        .content-section p { font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:10px; }
+        .content-section ul { padding-left:18px;margin-bottom:14px; }
+        .content-section ul li { font-size:.88rem;color:var(--muted);line-height:1.65;margin-bottom:4px; }
+        
+        .highlight-box {
+            background:linear-gradient(135deg,rgba(249,115,22,.04),rgba(239,68,68,.02));
+            border:1px solid rgba(249,115,22,.1);border-radius:14px;
+            padding:18px 22px;margin:16px 0;
+            border-left:4px solid #ea580c;
+        }
+        .highlight-box p { margin-bottom:0;font-weight:500;font-size:.87rem; }
+        .highlight-box i { color:#ea580c;margin-right:6px; }
+        
+        @media (max-width:991px) {
+            .sidebar { position:static;margin-bottom:20px; }
+            .page-header { padding:130px 0 45px; }
+        }
+    </style>
+</head>
+<body>
+
+    {% include 'partials/header.html' %}
+
+    <section class="page-header">
+        <div class="container">
+            <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-file-contract"></i> Legal</div>
+            <h1 data-aos="fade-up">Terms & <em>Conditions</em></h1>
+            <p data-aos="fade-up" data-aos-delay="100">Last updated: January 2025</p>
+        </div>
+    </section>
+
+    <section style="padding:40px 0 70px;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3" data-aos="fade-right">
+                    <div class="sidebar">
+                        <h5><i class="fa-solid fa-list me-2" style="color:#ea580c;"></i>On This Page</h5>
+                        <a href="#overview"><i class="fa-solid fa-chevron-right"></i> Overview</a>
+                        <a href="#use-license"><i class="fa-solid fa-chevron-right"></i> Use License</a>
+                        <a href="#service-terms"><i class="fa-solid fa-chevron-right"></i> Service Terms</a>
+                        <a href="#user-content"><i class="fa-solid fa-chevron-right"></i> User Content</a>
+                        <a href="#limitations"><i class="fa-solid fa-chevron-right"></i> Limitations</a>
+                        <a href="#ip-rights"><i class="fa-solid fa-chevron-right"></i> Intellectual Property</a>
+                        <a href="#modifications"><i class="fa-solid fa-chevron-right"></i> Modifications</a>
+                        <a href="#disputes"><i class="fa-solid fa-chevron-right"></i> Dispute Resolution</a>
+                        <a href="#contact"><i class="fa-solid fa-chevron-right"></i> Contact Us</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-9" data-aos="fade-left">
+                    
+                    <div class="highlight-box">
+                        <p><i class="fa-solid fa-info-circle"></i> <strong>Please read these terms carefully.</strong> By using R&U Technologys services, you agree to be bound by these Terms and Conditions.</p>
+                    </div>
+                    <p style="font-size:.88rem;color:var(--muted);line-height:1.7;">Welcome to R&U Technologys. These Terms and Conditions govern your use of our website, services, and products. If you do not agree, please do not use our services.</p>
+                    
+                    <div id="overview" class="content-section">
+                        <h2>1. Overview</h2>
+                        <p>By accessing R&U Technologys, you agree to these terms. We reserve the right to modify these terms at any time. Continued use after modifications constitutes acceptance.</p>
+                    </div>
+                    
+                    <div id="use-license" class="content-section">
+                        <h2>2. Use License</h2>
+                        <h4>Permitted Use</h4>
+                        <p>R&U Technologys grants you a limited, non-exclusive, non-transferable license to use our services for legitimate business purposes.</p>
+                        <h4>RISTrictions</h4>
+                        <p>You agree not to: reproduce, duplicate, reverse engineer, resell, or use our services for unlawful purposes.</p>
+                    </div>
+                    
+                    <div id="service-terms" class="content-section">
+                        <h2>3. Service Terms</h2>
+                        <h4>Availability</h4>
+                        <p>We strive for 99.9% uptime. Service may be suspended for maintenance, violations, or non-payment.</p>
+                        <h4>Pricing & Billing</h4>
+                        <p>All prices in USD. Payment due upon invoice. Late fees may apply. Cancel anytime � no refunds for partial periods.</p>
+                    </div>
+                    
+                    <div id="user-content" class="content-section">
+                        <h2>4. User Content</h2>
+                        <p>You retain rights to your content. By submitting, you grant us license to use it for service delivery. Prohibited: infringing, defamatory, obscene, or spam content.</p>
+                    </div>
+                    
+                    <div id="limitations" class="content-section">
+                        <h2>5. Limitations of Liability</h2>
+                        <p>Services provided "AS IS." We are not liable for indirect damages, data loss, or amounts exceeding fees paid in the past 12 months.</p>
+                        <div class="highlight-box">
+                            <p><i class="fa-solid fa-exclamation-triangle"></i> These limitations do not apply where prohibited by law.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="ip-rights" class="content-section">
+                        <h2>6. Intellectual Property</h2>
+                        <p>All R&U Technologys content, software, and designs are owned by us or licensors. You may not reproduce or distribute without written permission.</p>
+                    </div>
+                    
+                    <div id="modifications" class="content-section">
+                        <h2>7. Modifications to Service</h2>
+                        <p>We may modify, suspend, or discontinue services. Pricing changes require 30 days' notice to existing customers.</p>
+                    </div>
+                    
+                    <div id="disputes" class="content-section">
+                        <h2>8. Dispute Resolution</h2>
+                        <p>Contact <a href="mailto:legal@R&U Technologys.io" style="color:#ea580c;font-weight:600;">legal@R&U Technologys.io</a> for informal resolution first. Disputes shall be resolved by binding arbitration under governing law.</p>
+                    </div>
+                    
+                    <div id="contact" class="content-section">
+                        <h2>9. Contact Us</h2>
+                        <div class="highlight-box">
+                            <p><strong>R&U Technologys Legal Team</strong></p>
+                            <p style="margin:4px 0;"><i class="fa-solid fa-envelope"></i> legal@R&U Technologys.io</p>
+                            <p style="margin:4px 0;"><i class="fa-solid fa-phone"></i> +91 95656 71751</p>
+                            <p style="margin:0;"><i class="fa-solid fa-location-dot"></i> 500 Innovation Drive, Suite 200, San Francisco, CA 94105</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration:700, once:true, offset:50 });
+        const sections = document.querySelectorAll('.content-section[id]');
+        const navLinks = document.querySelectorAll('.sidebar a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (scrollY >= s.offsetTop - 150) current = s.getAttribute('id'); });
+            navLinks.forEach(l => { l.classList.toggle('active', l.getAttribute('href') === '#' + current); });
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,338 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R&U Technologys Client TISTimonials — Real reviews, success stories, and case studies from startups to Fortune 500 companies.">
+    <title>Client TISTimonials — R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+            --ink: #0d0b2a; --muted: #5b5a7b; --light: #8b89a8;
+            --fh: 'Bricolage Grotesque', sans-serif;
+            --fi: 'Instrument Serif', serif;
+            --fb: 'DM Sans', sans-serif;
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--fb);color:var(--muted);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased; }
+        
+        .badge-pill {
+            display:inline-flex;align-items:center;gap:7px;
+            background:rgba(91,77,245,.08);border:1px solid rgba(91,77,245,.18);
+            color:#5b4df5;font-size:.72rem;font-weight:700;
+            letter-spacing:.09em;text-transform:uppercase;
+            padding:6px 16px;border-radius:100px;margin-bottom:18px;
+        }
+        .sec-title {
+            font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.5rem);
+            font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.025em;
+        }
+        .sec-title em {
+            font-family:var(--fi);font-style:italic;
+            background:var(--g1);-webkit-background-clip:text;background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        
+        /* PAGE HEADER */
+        .page-header {
+            padding:170px 0 80px;
+            background:linear-gradient(160deg,#fafbff 0%,#eceaff 40%,#f0f4ff 70%,#e0f2fe 100%);
+            text-align:center;position:relative;overflow:hidden;
+        }
+        .page-header::before {
+            content:'';position:absolute;width:500px;height:500px;
+            background:radial-gradient(circle,rgba(139,92,246,.06) 0%,transparent 70%);
+            top:-200px;right:-100px;border-radius:50%;
+        }
+        .page-header h1 {
+            font-family:var(--fh);font-size:clamp(2.5rem,5vw,3.5rem);
+            font-weight:800;color:var(--ink);margin-bottom:16px;position:relative;z-index:1;
+        }
+        .page-header h1 em {
+            font-family:var(--fi);font-style:italic;
+            background:var(--g1);-webkit-background-clip:text;background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        .page-header p {
+            font-size:1.05rem;color:var(--muted);max-width:550px;
+            margin:0 auto;position:relative;z-index:1;line-height:1.7;
+        }
+        
+        /* RATING SUMMARY */
+        .rating-summary {display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap;padding:20px 0;}
+        .rating-big {text-align:center;}
+        .rating-big .big-num {font-family:var(--fh);font-size:3.5rem;font-weight:800;color:var(--ink);line-height:1;}
+        .rating-big .big-stars {color:#f59e0b;font-size:1.2rem;letter-spacing:3px;margin:6px 0;}
+        .rating-big .big-lbl {font-size:.85rem;color:var(--light);}
+        .rating-bars {flex:1;max-width:350px;}
+        .rating-bar-row {display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+        .rating-bar-row span {font-size:.8rem;color:var(--muted);min-width:30px;}
+        .rating-bar {flex:1;height:8px;background:#f0f0ff;border-radius:10px;overflow:hidden;}
+        .rating-fill {height:100%;background:var(--g1);border-radius:10px;}
+        
+        /* TISTIMONIAL CARDS */
+        .tIST-card {
+            background:#fff;border-radius:26px;padding:30px 26px;
+            border:1px solid rgba(99,90,200,.13);transition:all .4s;height:100%;
+            position:relative;overflow:hidden;
+        }
+        .tIST-card:hover {transform:translateY(-6px);box-shadow:0 20px 60px rgba(91,77,245,.12);}
+        .tIST-card .quote-icon {
+            position:absolute;top:-10px;right:20px;
+            font-family:var(--fi);font-size:6rem;color:rgba(91,77,245,.05);
+            line-height:1;pointer-events:none;
+        }
+        .tIST-stars {color:#f59e0b;font-size:.85rem;letter-spacing:2px;margin-bottom:12px;}
+        .tIST-text {font-size:.9rem;color:var(--muted);line-height:1.75;font-style:italic;margin-bottom:18px;position:relative;z-index:1;}
+        .tIST-author {display:flex;align-items:center;gap:12px;}
+        .tIST-av {
+            width:44px;height:44px;border-radius:50%;display:flex;align-items:center;
+            justify-content:center;font-family:var(--fh);font-weight:800;font-size:1.1rem;
+            color:#fff;flex-shrink:0;
+        }
+        .tIST-name {font-size:.88rem;font-weight:700;color:var(--ink);}
+        .tIST-role {font-size:.75rem;color:var(--light);}
+        
+        /* CASE STUDY CARDS */
+        .case-card {
+            background:#fff;border-radius:26px;overflow:hidden;
+            border:1px solid rgba(99,90,200,.13);transition:all .4s;height:100%;
+        }
+        .case-card:hover {transform:translateY(-6px);box-shadow:0 20px 60px rgba(91,77,245,.15);}
+        .case-banner {height:130px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;}
+        .case-body {padding:22px;}
+        .case-body h4 {font-size:1rem;font-weight:700;margin-bottom:5px;}
+        .case-body p {font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+        .case-results {display:flex;gap:12px;flex-wrap:wrap;}
+        .case-result-item {
+            text-align:center;padding:10px 12px;background:#fafbff;
+            border-radius:12px;flex:1;min-width:60px;
+        }
+        .case-result-item .cr-val {font-family:var(--fh);font-size:1.2rem;font-weight:800;color:#5b4df5;line-height:1;}
+        .case-result-item .cr-lbl {font-size:.65rem;color:var(--light);margin-top:3px;}
+        
+        /* CTA */
+        .cta-box {
+            background:linear-gradient(135deg,#0d0b2a 0%,#1e1a4a 50%,#312e6b 100%);
+            border-radius:36px;padding:50px 40px;text-align:center;position:relative;overflow:hidden;
+        }
+        .cta-box::before {
+            content:'';position:absolute;width:350px;height:350px;
+            background:rgba(139,92,246,.1);border-radius:50%;
+            top:-100px;right:-80px;filter:blur(60px);
+        }
+        .cta-box h2 {color:#fff;font-size:clamp(1.6rem,3vw,2.2rem);position:relative;z-index:1;}
+        .cta-box h2 em {
+            font-family:var(--fi);font-style:italic;
+            background:linear-gradient(135deg,#8b5cf6,#60a5fa);
+            -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+        }
+        .cta-box p {color:rgba(255,255,255,.55);font-size:.95rem;max-width:450px;margin:14px auto 24px;position:relative;z-index:1;}
+        .btn-grad {
+            display:inline-flex;align-items:center;gap:9px;
+            background:var(--g1);color:#fff;font-size:.92rem;font-weight:600;
+            padding:14px 32px;border-radius:100px;text-decoration:none;
+            box-shadow:0 8px 25px rgba(91,77,245,.3);transition:all .3s;
+        }
+        .btn-grad:hover {transform:translateY(-3px);box-shadow:0 14px 35px rgba(91,77,245,.45);color:#fff;}
+        
+        @media (max-width:767px) {
+            .page-header {padding:130px 0 50px;}
+            .rating-summary {gap:20px;}
+            .cta-box {padding:40px 24px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    {% include 'partials/header.html' %}
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container" style="position:relative;z-index:2">
+            <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-star"></i> Client Love</div>
+            <h1 data-aos="fade-up" data-aos-delay="100">What Our <em>Clients</em> Say</h1>
+            <p data-aos="fade-up" data-aos-delay="200">Don't just take our word for it — hear from the businesses we've helped transform.</p>
+        </div>
+    </section>
+
+    <!-- RATING SUMMARY -->
+    <section style="padding:20px 0 10px;background:#fff;border-bottom:1px solid rgba(91,77,245,.06);">
+        <div class="container">
+            <div class="rating-summary" data-aos="fade-up">
+                <div class="rating-big">
+                    <div class="big-num">4.9</div>
+                    <div class="big-stars">★★★★★</div>
+                    <div class="big-lbl">Based on 200+ reviews</div>
+                </div>
+                <div class="rating-bars">
+                    <div class="rating-bar-row"><span>5 ★</span><div class="rating-bar"><div class="rating-fill" style="width:92%"></div></div><span>92%</span></div>
+                    <div class="rating-bar-row"><span>4 ★</span><div class="rating-bar"><div class="rating-fill" style="width:6%"></div></div><span>6%</span></div>
+                    <div class="rating-bar-row"><span>3 ★</span><div class="rating-bar"><div class="rating-fill" style="width:2%"></div></div><span>2%</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TISTIMONIALS -->
+    <section style="padding:60px 0;background:#fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"R&U Technologys completely transformed our digital presence. The platform exceeded all expectations — on time, on budget, and conversion rate increased by 340%."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#5b4df5,#8b5cf6);">S</div>
+                            <div><div class="tIST-name">Sarah Chen</div><div class="tIST-role">CEO, NovaTech Solutions</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"The mobile app hit 50k downloads in month one. Their attention to UX and performance is world-class. Seamless partnership."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#3b82f6,#5b4df5);">M</div>
+                            <div><div class="tIST-name">Marcus Williams</div><div class="tIST-role">Product Director, HealthFirst</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"Their AI expertise helped us automate 60% of workflows. They understood our challenges and engineered the right solutions."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);">A</div>
+                            <div><div class="tIST-name">Aisha Patel</div><div class="tIST-role">CTO, DataSphere Inc.</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"R&U Technologys cut page load from 8s to 0.8s. Revenue grew 280% in 6 months. I recommend them to every founder I meet."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#10b981,#059669);">J</div>
+                            <div><div class="tIST-name">James Foster</div><div class="tIST-role">Founder, LuxeBoutique</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"The design system became our brand backbone. Their UI/UX translates complex needs into intuitive, beautiful interfaces."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">L</div>
+                            <div><div class="tIST-name">Lena Müller</div><div class="tIST-role">Design Lead, FinTrack</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tIST-card">
+                        <div class="quote-icon">"</div>
+                        <div class="tIST-stars">★★★★★</div>
+                        <p class="tIST-text">"Delivered our enterprise platform ahead of schedule with zero critical bugs. Professionalism unmatched."</p>
+                        <div class="tIST-author">
+                            <div class="tIST-av" style="background:linear-gradient(135deg,#7c3aed,#6366f1);">R</div>
+                            <div><div class="tIST-name">Raj Mehta</div><div class="tIST-role">VP Engineering, ScaleUp Tech</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section style="padding:50px 0;background:#fafbff;">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-chart-line"></i> Results</div>
+                    <h2 class="sec-title">Real <em>Results</em></h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="case-card">
+                        <div class="case-banner" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe,#c4b5fd);"><i class="fa-solid fa-cart-shopping" style="color:#7c3aed;"></i></div>
+                        <div class="case-body">
+                            <h4>LuxeShop — E-commerce</h4>
+                            <p>Full-featured platform with AR preview and smart recommendations.</p>
+                            <div class="case-results">
+                                <div class="case-result-item"><div class="cr-val">+340%</div><div class="cr-lbl">Revenue</div></div>
+                                <div class="case-result-item"><div class="cr-val">0.8s</div><div class="cr-lbl">Load Time</div></div>
+                                <div class="case-result-item"><div class="cr-val">50k+</div><div class="cr-lbl">Products</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="case-card">
+                        <div class="case-banner" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe,#93c5fd);"><i class="fa-solid fa-chart-line" style="color:#2563eb;"></i></div>
+                        <div class="case-body">
+                            <h4>DataViz Pro — SaaS</h4>
+                            <p>Enterprise analytics with real-time visualization and reporting.</p>
+                            <div class="case-results">
+                                <div class="case-result-item"><div class="cr-val">10k+</div><div class="cr-lbl">Users</div></div>
+                                <div class="case-result-item"><div class="cr-val">99.9%</div><div class="cr-lbl">Uptime</div></div>
+                                <div class="case-result-item"><div class="cr-val">4.9★</div><div class="cr-lbl">Rating</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="case-card">
+                        <div class="case-banner" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0,#6ee7b7);"><i class="fa-solid fa-graduation-cap" style="color:#065f46;"></i></div>
+                        <div class="case-body">
+                            <h4>LearnHub — EdTech</h4>
+                            <p>Interactive learning platform with live classes and progress tracking.</p>
+                            <div class="case-results">
+                                <div class="case-result-item"><div class="cr-val">200k+</div><div class="cr-lbl">Students</div></div>
+                                <div class="case-result-item"><div class="cr-val">5k+</div><div class="cr-lbl">Courses</div></div>
+                                <div class="case-result-item"><div class="cr-val">4.8★</div><div class="cr-lbl">Rating</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding:30px 0 80px;background:#fafbff;">
+        <div class="container">
+            <div class="cta-box" data-aos="zoom-in">
+                <h2>Ready to Be Our Next <em>Success Story₹</em></h2>
+                <p>Join 150+ satisfied clients who've transformed their businesses with R&U Technologys.</p>
+                <a href="/contact/" class="btn-grad"><i class="fa-solid fa-paper-plane"></i> Start Your Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration:700, once:true, offset:50, easing:'ease-out-quart' });
+    </script>
+</body>
+</html>
+
+

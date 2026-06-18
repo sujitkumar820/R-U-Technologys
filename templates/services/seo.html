@@ -1,0 +1,365 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R&U Technologys SEO Services — Boost your search rankings, drive organic traffic, and dominate SERPs">
+    <title>SEO Services — R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ink: #0d0b2a; --ink2: #1e1a4a; --muted: #5b5a7b; --light: #8b89a8;
+            --border: rgba(99,90,200,0.13);
+            --white: #fff; --snow: #fafbff;
+            --g-seo: linear-gradient(135deg, #1e40af 0%, #3b82f6 40%, #06b6d4 100%);
+            --g-dark: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a5f 100%);
+            --s1: 0 2px 12px rgba(59,130,246,.08); --s2: 0 8px 40px rgba(59,130,246,.13);
+            --s3: 0 20px 70px rgba(59,130,246,.17); --s4: 0 32px 100px rgba(59,130,246,.22);
+            --r2: 18px; --r3: 26px; --r4: 36px;
+            --fh: 'Bricolage Grotesque', sans-serif; --fi: 'Instrument Serif', serif; --fb: 'DM Sans', sans-serif;
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--fb);color:var(--muted);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased; }
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#eff6ff; } ::-webkit-scrollbar-thumb { background:linear-gradient(#3b82f6,#1e40af);border-radius:10px; }
+        h1,h2,h3,h4,h5,h6 { font-family:var(--fh);color:var(--ink); }
+        
+        /* ANIMATIONS */
+        @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(1.5)} }
+        @keyframes rankSlide { from{transform:translateX(-20px);opacity:0} to{transform:translateX(0);opacity:1} }
+        @keyframes graphUp { from{clip-path:inset(100% 0 0 0)} to{clip-path:inset(0 0 0 0)} }
+        
+        /* BADGE & TITLES */
+        .badge-pill { display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.18);color:#2563eb;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px; }
+        .sec-title { font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.025em; }
+        .sec-title em { font-family:var(--fi);font-style:italic;font-weight:400;background:var(--g-seo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        
+        /* BUTTONS */
+        .btn-grad { display:inline-flex;align-items:center;gap:9px;background:var(--g-seo);color:#fff;font-size:.9rem;font-weight:600;padding:13px 28px;border-radius:100px;border:none;text-decoration:none;box-shadow:0 8px 25px rgba(59,130,246,.3);transition:all .3s;cursor:pointer;white-space:nowrap; }
+        .btn-grad:hover { transform:translateY(-3px);box-shadow:0 14px 35px rgba(59,130,246,.45);color:#fff; }
+        .btn-ghost { display:inline-flex;align-items:center;gap:9px;background:white;color:var(--ink2);font-size:.9rem;font-weight:600;padding:12px 26px;border-radius:100px;border:1.5px solid rgba(59,130,246,.22);text-decoration:none;box-shadow:0 2px 12px rgba(59,130,246,.06);transition:all .3s;cursor:pointer;white-space:nowrap; }
+        .btn-ghost:hover { background:#eff6ff;border-color:rgba(59,130,246,.4);transform:translateY(-2px);box-shadow:0 8px 40px rgba(59,130,246,.12);color:var(--ink2); }
+        
+        /* ========== HERO ========== */
+        .seo-hero { padding:160px 0 100px;background:linear-gradient(160deg,#eff6ff 0%,#dbeafe 30%,#fafbff 70%,#f0f9ff 100%);position:relative;overflow:hidden; }
+        .seo-hero::before { content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(59,130,246,.06) 0%,transparent 70%);top:-200px;right:-100px;border-radius:50%; }
+        .seo-hero::after { content:'';position:absolute;width:350px;height:350px;background:radial-gradient(circle,rgba(6,182,212,.04) 0%,transparent 70%);bottom:-100px;left:-80px;border-radius:50%; }
+        
+        .hero-badge { display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);border:1px solid rgba(59,130,246,.2);padding:8px 18px;border-radius:100px;font-size:.78rem;font-weight:700;color:#2563eb;letter-spacing:.05em;text-transform:uppercase;margin-bottom:24px;box-shadow:0 4px 12px rgba(59,130,246,.1); }
+        .hero-badge .dot { width:8px;height:8px;background:#3b82f6;border-radius:50%;animation:dotPulse 2s infinite; }
+        
+        .hero-title { font-family:var(--fh);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-.03em;margin-bottom:20px; }
+        .hero-title em { font-family:var(--fi);font-style:italic;background:var(--g-seo);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .hero-desc { font-size:1.05rem;color:var(--muted);max-width:530px;line-height:1.75;margin-bottom:32px; }
+        
+        /* Hero Visual - SERP Mockup */
+        .hero-visual { position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;padding:20px; }
+        
+        .serp-card { width:300px;background:white;border-radius:16px;box-shadow:0 20px 60px rgba(59,130,246,.1);border:1px solid #e5e7eb;overflow:hidden;position:relative;z-index:3; }
+        .serp-header { background:#f8fafc;padding:12px 16px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;gap:8px; }
+        .serp-header .serp-dot { width:10px;height:10px;border-radius:50%; }
+        .serp-header .serp-dot:nth-child(1){background:#ef4444} .serp-dot:nth-child(2){background:#f59e0b} .serp-dot:nth-child(3){background:#10b981}
+        .serp-url { background:#f1f5f9;padding:6px 10px;border-radius:20px;font-size:.6rem;color:#64748b;margin-left:8px; }
+        .serp-body { padding:14px; }
+        .serp-result { padding:10px 0;border-bottom:1px solid #f1f5f9; }
+        .serp-result:last-child { border-bottom:none; }
+        .serp-rank { font-family:var(--fh);font-size:.65rem;font-weight:700;color:#3b82f6;margin-bottom:3px; }
+        .serp-title { font-size:.8rem;font-weight:700;color:#1e3a5f;margin-bottom:2px; }
+        .serp-url-link { font-size:.6rem;color:#10b981;margin-bottom:2px; }
+        .serp-desc { font-size:.62rem;color:#64748b;line-height:1.4; }
+        .serp-result.featured { background:linear-gradient(90deg,rgba(59,130,246,.05),transparent);border-radius:8px;padding:10px;margin:4px 0;border:none; }
+        .serp-result.featured .serp-rank { color:#10b981;font-size:.75rem; }
+        .serp-badge { display:inline-block;background:#3b82f6;color:#fff;font-size:.55rem;padding:2px 6px;border-radius:4px;margin-left:4px; }
+        
+        .seo-float { position:absolute;background:white;border-radius:12px;box-shadow:0 8px 30px rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.06);display:flex;align-items:center;gap:8px;padding:10px 14px;z-index:2;font-size:.78rem;font-weight:600; }
+        .seo-float-1 { top:25px;right:5px;animation:floatSlow 5s ease-in-out infinite;color:#10b981; }
+        .seo-float-2 { bottom:50px;left:0;animation:floatSlow 6s ease-in-out infinite 1s;color:#3b82f6; }
+        .seo-float i { font-size:1.1rem; }
+        
+        .hero-stats-row { display:flex;gap:28px;flex-wrap:wrap; }
+        .hero-stat { display:flex;align-items:center;gap:10px; }
+        .hs-icon { width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0; }
+        .hs-val { font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--ink);line-height:1; }
+        .hs-lbl { font-size:.72rem;color:var(--light);font-weight:500; }
+        
+        /* ========== SERVICE CARDS ========== */
+        .svc-card { background:#fff;border-radius:var(--r3);padding:28px 24px;border:1px solid var(--border);transition:all .4s;height:100%;text-align:center;position:relative;overflow:hidden; }
+        .svc-card:hover { transform:translateY(-8px);box-shadow:var(--s3);border-color:rgba(59,130,246,.2); }
+        .svc-card::after { content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--g-seo);transform:scaleX(0);transition:transform .4s; }
+        .svc-card:hover::after { transform:scaleX(1); }
+        .svc-icon { width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 16px;transition:.4s; }
+        .svc-card:hover .svc-icon { transform:scale(1.1) rotate(-5deg); }
+        .svc-card h4 { font-size:1rem;font-weight:700;margin-bottom:8px; }
+        .svc-card p { font-size:.84rem;color:var(--muted);line-height:1.6;margin:0; }
+        
+        /* ========== PROCESS ========== */
+        .proc-step { text-align:center;padding:24px 16px;position:relative; }
+        .ps-num { width:56px;height:56px;border-radius:50%;background:var(--g-seo);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:1.2rem;margin:0 auto 14px;box-shadow:0 6px 20px rgba(59,130,246,.25);position:relative;z-index:1; }
+        .proc-step h4 { font-size:.95rem;font-weight:700;margin-bottom:5px; }
+        .proc-step p { font-size:.8rem;color:var(--muted);line-height:1.5;max-width:180px;margin:0 auto; }
+        
+        /* ========== PRICING ========== */
+        .price-card { background:#fff;border-radius:var(--r3);padding:32px 26px;border:1px solid var(--border);text-align:center;transition:all .4s;height:100%;position:relative;overflow:hidden; }
+        .price-card:hover { transform:translateY(-6px);box-shadow:var(--s3); }
+        .price-card.featured { border-color:rgba(59,130,246,.25);box-shadow:0 8px 35px rgba(59,130,246,.12); }
+        .price-card.featured::before { content:'Popular';position:absolute;top:12px;right:-28px;background:var(--g-seo);color:#fff;font-size:.6rem;font-weight:700;padding:4px 30px;transform:rotate(45deg); }
+        .price-icon { width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 14px; }
+        .price-amount { font-family:var(--fh);font-size:2.4rem;font-weight:800;color:var(--ink); }
+        .price-period { font-size:.75rem;color:var(--light);margin-bottom:20px; }
+        .price-features { list-style:none;padding:0;margin:0 0 22px;text-align:left; }
+        .price-features li { padding:6px 0;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:7px; }
+        .price-features li i { color:#10b981;font-size:.6rem; }
+        
+        /* ========== FAQ ========== */
+        .faq-card { background:var(--snow);border-radius:var(--r2);border:1px solid var(--border);margin-bottom:8px;overflow:hidden;cursor:pointer;transition:.3s; }
+        .faq-card:hover { border-color:rgba(59,130,246,.15); }
+        .faq-card.active { background:#fff;box-shadow:var(--s1);border-color:rgba(59,130,246,.2); }
+        .faq-q { padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink);font-size:.9rem;user-select:none; }
+        .faq-q i { transition:.3s;color:#3b82f6;font-size:.7rem; }
+        .faq-card.active .faq-q i { transform:rotate(180deg); }
+        .faq-a { padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:.83rem;color:var(--muted);line-height:1.65; }
+        .faq-card.active .faq-a { max-height:180px;padding:0 20px 16px; }
+        
+        /* ========== CTA ========== */
+        .cta-banner { background:var(--g-dark);border-radius:var(--r4);padding:56px 40px;text-align:center;position:relative;overflow:hidden; }
+        .cta-banner::before { content:'';position:absolute;width:350px;height:350px;background:rgba(59,130,246,.1);border-radius:50%;top:-100px;right:-80px;filter:blur(60px); }
+        .cta-banner::after { content:'';position:absolute;width:250px;height:250px;background:rgba(6,182,212,.06);border-radius:50%;bottom:-80px;left:-60px;filter:blur(50px); }
+        .cta-banner h2 { color:#fff;font-size:clamp(1.7rem,3vw,2.5rem);position:relative;z-index:1; }
+        .cta-banner h2 em { font-family:var(--fi);font-style:italic;background:linear-gradient(135deg,#60a5fa,#67e8f9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .cta-banner p { color:rgba(255,255,255,.55);font-size:.95rem;max-width:450px;margin:14px auto 24px;position:relative;z-index:1;line-height:1.65; }
+        .btn-outline-white { display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;font-size:.88rem;font-weight:600;padding:12px 26px;border-radius:100px;border:2px solid rgba(255,255,255,.3);text-decoration:none;transition:all .3s;white-space:nowrap; }
+        .btn-outline-white:hover { background:#fff;color:#0f172a;border-color:#fff;transform:translateY(-2px); }
+        
+        @media (max-width:991px) { .seo-hero { padding:130px 0 60px; } .hero-visual { min-height:350px; } .serp-card { width:250px; } }
+        @media (max-width:767px) { .seo-hero { padding:110px 0 40px; } .hero-visual { min-height:280px;margin-top:20px; } .serp-card { width:210px; } .cta-banner { padding:36px 22px; } }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    {% include 'partials/header.html' %}
+
+    <!-- ============================================ -->
+    <!-- HERO -->
+    <!-- ============================================ -->
+    <section class="seo-hero">
+        <div class="container" style="position:relative;z-index:5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+                    <div class="hero-badge"><span class="dot"></span>Dominate Search Results</div>
+                    <h1 class="hero-title">SEO That <em>Ranks</em> You #1</h1>
+                    <p class="hero-desc">Data-driven SEO strategies that boost your search rankings, drive qualified organic traffic, and convert visitors into customers — sustainably.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <a href="/contact/" class="btn-grad"><i class="fa-solid fa-magnifying-glass-chart"></i> Get Free SEO Audit</a>
+                        <a href="#services" class="btn-ghost"><i class="fa-solid fa-list-check"></i> Our Services</a>
+                    </div>
+                    <div class="hero-stats-row">
+                        <div class="hero-stat">
+                            <div class="hs-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                            <div><div class="hs-val">+480%</div><div class="hs-lbl">Organic Traffic</div></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hs-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#059669;"><i class="fa-solid fa-trophy"></i></div>
+                            <div><div class="hs-val">#1</div><div class="hs-lbl">Page 1 Rankings</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="hero-visual">
+                        <div class="seo-float seo-float-1">
+                            <i class="fa-solid fa-circle-up"></i>
+                            <span>Ranked #1</span>
+                        </div>
+                        <div class="seo-float seo-float-2">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span>+480% Traffic</span>
+                        </div>
+                        
+                        <!-- SERP Mockup -->
+                        <div class="serp-card">
+                            <div class="serp-header">
+                                <div class="serp-dot"></div><div class="serp-dot"></div><div class="serp-dot"></div>
+                                <div class="serp-url">🔍 your business keyword</div>
+                            </div>
+                            <div class="serp-body">
+                                <div class="serp-result featured">
+                                    <div class="serp-rank">🥇 #1 — Featured Snippet</div>
+                                    <div class="serp-title">Your Business — Official Site</div>
+                                    <div class="serp-url-link">🟢 www.yourbusiness.com</div>
+                                    <div class="serp-desc">Discover premium services trusted by 500+ clients...</div>
+                                </div>
+                                <div class="serp-result">
+                                    <div class="serp-rank">#2 — Organic Result</div>
+                                    <div class="serp-title">Competitor A — Similar Services</div>
+                                    <div class="serp-url-link">www.competitor-a.com</div>
+                                    <div class="serp-desc">Alternative services in your industry...</div>
+                                </div>
+                                <div class="serp-result">
+                                    <div class="serp-rank">#3 — Organic Result</div>
+                                    <div class="serp-title">Competitor B — Related Products</div>
+                                    <div class="serp-url-link">www.competitor-b.com</div>
+                                    <div class="serp-desc">Another option for similar solutions...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SERVICES -->
+    <!-- ============================================ -->
+    <section id="services" style="padding:80px 0;background:#fff;">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-list-check"></i> Our Services</div>
+                    <h2 class="sec-title">SEO <em>Solutions</em></h2>
+                    <p style="font-size:.93rem;color:var(--muted);margin-top:12px;">Comprehensive SEO services to boost your online visibility.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="svc-card">
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <h4>On-Page SEO</h4><p>Meta tags, schema markup, content optimisation, and internal linking.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="svc-card">
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#7c3aed;"><i class="fa-solid fa-link"></i></div>
+                        <h4>Off-Page SEO</h4><p>Quality backlink building, guIST posting, and brand mentions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="svc-card">
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#059669;"><i class="fa-solid fa-code"></i></div>
+                        <h4>Technical SEO</h4><p>Site speed, Core Web Vitals, mobile optimisation, and crawlability.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="svc-card">
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;"><i class="fa-solid fa-location-dot"></i></div>
+                        <h4>Local SEO</h4><p>Google My Business, local citations, and map pack rankings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PROCESS -->
+    <!-- ============================================ -->
+    <section style="padding:80px 0;background:var(--snow);">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-diagram-project"></i> Our Process</div><h2 class="sec-title">How We <em>Rank</em> You Higher</h2></div>
+            </div>
+            <div class="row" data-aos="fade-up">
+                <div class="col-lg-3 col-md-6 proc-step"><div class="ps-num">01</div><h4>Audit</h4><p>Comprehensive site audit to identify issues and opportunities.</p></div>
+                <div class="col-lg-3 col-md-6 proc-step"><div class="ps-num">02</div><h4>Strategy</h4><p>Custom SEO roadmap with keyword research and competitor analysis.</p></div>
+                <div class="col-lg-3 col-md-6 proc-step"><div class="ps-num">03</div><h4>Execution</h4><p>On-page, off-page, and technical SEO implementation.</p></div>
+                <div class="col-lg-3 col-md-6 proc-step"><div class="ps-num">04</div><h4>Reporting</h4><p>Transparent monthly reports with rankings, traffic, and conversions.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PRICING -->
+    <!-- ============================================ -->
+    <section style="padding:80px 0;background:#fff;">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-tag"></i> Pricing</div><h2 class="sec-title">SEO <em>Packages</em></h2></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+<div class="price-card">
+                        <div class="price-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;"><i class="fa-solid fa-seedling"></i></div>
+                        <h4>Starter</h4><div class="price-amount">₹1,24,500</div><div class="price-period">/month</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> SEO Audit & Strategy</li><li><i class="fa-solid fa-check-circle"></i> On-Page Optimisation</li><li><i class="fa-solid fa-check-circle"></i> 5 Keywords Targeted</li><li><i class="fa-solid fa-check-circle"></i> Monthly Reports</li></ul>
+                        <a href="/contact/" class="btn-ghost w-100">Get Started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="price-card featured">
+                        <div class="price-icon" style="background:var(--g-seo);color:#fff;"><i class="fa-solid fa-rocket"></i></div>
+                        <h4>Professional</h4><div class="price-amount">₹3,32,000</div><div class="price-period">/month</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> Full SEO Suite</li><li><i class="fa-solid fa-check-circle"></i> 20 Keywords Targeted</li><li><i class="fa-solid fa-check-circle"></i> Link Building</li><li><i class="fa-solid fa-check-circle"></i> Weekly Reports</li></ul>
+                        <a href="/contact/" class="btn-grad w-100">Get Started</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+<div class="price-card">
+                        <div class="price-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#7c3aed;"><i class="fa-solid fa-building"></i></div>
+                        <h4>Enterprise</h4><div class="price-amount">Custom</div><div class="price-period">Tailored pricing</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> Unlimited Keywords</li><li><i class="fa-solid fa-check-circle"></i> Dedicated SEO Team</li><li><i class="fa-solid fa-check-circle"></i> Content Strategy</li><li><i class="fa-solid fa-check-circle"></i> CRO Integration</li></ul>
+                        <a href="/contact/" class="btn-ghost w-100">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FAQ -->
+    <!-- ============================================ -->
+    <section style="padding:70px 0;background:var(--snow);">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-circle-quISTion"></i> FAQ</div><h2 class="sec-title">Common <em>QuISTions</em></h2></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">How long does SEO take to show results₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Typically 3-6 months for significant ranking improvements. SEO is a long-term strategy that builds sustainable growth.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">Do you guarantee #1 rankings₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">No honIST SEO can guarantee #1. We guarantee data-driven strategies, transparent reporting, and consistent improvement.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">What's included in an SEO audit₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Technical analysis, on-page review, backlink profile, competitor analysis, keyword research, and a prioritised action plan.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">Can you help recover from Google penalties₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Yes! We specialise in penalty recovery — identifying issues, filing reconsideration requISTs, and rebuilding rankings.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA BANNER -->
+    <!-- ============================================ -->
+    <section style="padding:20px 0 80px;background:#fff;">
+        <div class="container">
+            <div class="cta-banner" data-aos="zoom-in">
+                <h2>Ready to <em>Rank #1₹</em></h2>
+                <p>Get a free SEO audit and discover exactly what's holding your site back from page 1 rankings.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center" style="position:relative;z-index:1;">
+                    <a href="/contact/" class="btn-grad"><i class="fa-solid fa-magnifying-glass-chart"></i> Get Free SEO Audit</a>
+                    <a href="/contact/" class="btn-outline-white"><i class="fa-solid fa-phone"></i> Schedule Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration:700, once:true, offset:50, easing:'ease-out-quart' });
+    </script>
+</body>
+</html>
+
+
+
+
+

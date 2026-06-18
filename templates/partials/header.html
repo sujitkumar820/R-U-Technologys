@@ -1,0 +1,524 @@
+﻿<!-- ============================================ -->
+<!-- R&U TECHNOLOGYS - PREMIUM HEADER - FINAL -->
+<!-- ============================================ -->
+
+<style>
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes glowPulse {
+        0%, 100% { box-shadow: 0 4px 18px rgba(91, 77, 245, 0.3); }
+        50% { box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5); }
+    }
+    @keyframes sparkle {
+        0%, 100% { opacity: 0.4; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    /* ========== TOP BAR ========== */
+    .top-bar {
+        background: linear-gradient(135deg, #0d0b2a 0%, #1e1a4a 50%, #312e6b 100%);
+        padding: 8px 0;
+        font-size: 0.78rem;
+        color: rgba(255,255,255,0.7);
+        position: relative;
+        z-index: 1001;
+    }
+    .top-bar a {
+        color: rgba(255,255,255,0.7);
+        text-decoration: none;
+        transition: color 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .top-bar a:hover { color: #fff; }
+    .top-bar .tb-icon { width: 16px; text-align: center; color: #8b5cf6; }
+    .top-bar .tb-divider {
+        width: 1px; height: 16px;
+        background: rgba(255,255,255,0.15);
+        margin: 0 16px;
+    }
+    .top-social {
+        width: 30px; height: 30px;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.06);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: rgba(255,255,255,0.6);
+        text-decoration: none; transition: all 0.3s; font-size: 0.8rem;
+    }
+    .top-social:hover {
+        background: linear-gradient(135deg, #5b4df5, #8b5cf6);
+        color: #fff; transform: translateY(-2px);
+    }
+    
+    /* ========== DECORATIVE GLOW LINE ========== */
+    .top-bar-bottom-glow {
+        height: 2px;
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            rgba(139,92,246,0.25) 20%, 
+            rgba(91,77,245,0.5) 50%, 
+            rgba(139,92,246,0.25) 80%, 
+            transparent 100%);
+    }
+    
+    /* ========== MAIN NAV ========== */
+    #nav {
+        position: sticky;
+        top: 0; left: 0; right: 0;
+        z-index: 999; padding: 0;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(30px) saturate(180%);
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        box-shadow: 0 2px 30px rgba(91, 77, 245, 0.05);
+        border-bottom: 1px solid rgba(91, 77, 245, 0.06);
+    }
+    
+    .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 15px 0;
+    }
+    
+    /* ========== LOGO ========== */
+    .logo-area {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+    .floral-sparkle {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .floral-sparkle::before {
+        content: '✦';
+        font-size: 10px;
+        color: #a78bfa;
+        animation: sparkle 2.5s ease-in-out infinite;
+        display: block;
+    }
+    .floral-sparkle:nth-child(1) { top: -6px; left: -12px; }
+    .floral-sparkle:nth-child(1)::before { animation-delay: 0s; font-size: 7px; color: #c4b5fd; }
+    .floral-sparkle:nth-child(2) { top: -12px; right: -8px; }
+    .floral-sparkle:nth-child(2)::before { animation-delay: 0.6s; font-size: 9px; color: #a78bfa; }
+    .floral-sparkle:nth-child(3) { bottom: -8px; left: 8px; }
+    .floral-sparkle:nth-child(3)::before { animation-delay: 1.2s; font-size: 6px; color: #8b5cf6; }
+    
+    .nav-logo {
+        font-family: 'Bricolage Grotesque', sans-serif;
+        font-size: 1.5rem; font-weight: 800;
+        text-decoration: none;
+        display: flex; align-items: center; gap: 12px;
+        color: #0d0b2a; transition: all 0.3s ease;
+        flex-shrink: 0; position: relative; z-index: 1;
+    }
+    .nav-logo:hover { color: #0d0b2a; }
+    
+    .nav-logo .logo-icon {
+        width: 40px; height: 40px; border-radius: 11px;
+        background: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 50%, #3b82f6 100%);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 1rem;
+        box-shadow: 0 4px 18px rgba(91, 77, 245, 0.4);
+        transition: all 0.4s; position: relative; overflow: hidden;
+    }
+    .nav-logo .logo-icon::after {
+        content: ''; position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: linear-gradient(45deg, transparent, rgba(255,255,255,0.12), transparent);
+        transform: rotate(45deg); transition: all 0.6s;
+    }
+    .nav-logo:hover .logo-icon {
+        transform: rotate(-5deg) scale(1.06);
+        box-shadow: 0 8px 28px rgba(91, 77, 245, 0.55);
+    }
+    .nav-logo:hover .logo-icon::after { top: 100%; left: 100%; }
+    
+    /* ========== NAV LINKS ========== */
+    .nav-links {
+        display: flex; align-items: center; gap: 4px;
+        list-style: none; margin: 0; padding: 0;
+    }
+    .nav-links > li { position: relative; }
+    
+    .dropdown-toggle {
+        font-size: 0.92rem; font-weight: 700;
+        color: #0d0b2a; text-decoration: none;
+        padding: 11px 18px; border-radius: 100px;
+        transition: all 0.3s; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 5px;
+        cursor: pointer; background: none; border: none;
+        letter-spacing: -0.01em;
+    }
+    .dropdown-toggle::before {
+        content: ''; position: absolute; inset: 0;
+        border-radius: 100px;
+        background: linear-gradient(135deg, rgba(91, 77, 245, 0.1), rgba(139, 92, 246, 0.06));
+        opacity: 0; transition: all 0.3s; z-index: -1;
+    }
+    .dropdown-toggle:hover { color: #5b4df5; }
+    .dropdown-toggle:hover::before { opacity: 1; }
+    
+    .dropdown-arrow {
+        display: inline-block;
+        transition: transform 0.3s;
+        font-size: 0.55rem;
+        opacity: 0.5;
+        margin-left: 2px;
+    }
+    .nav-item.dropdown:hover .dropdown-arrow {
+        transform: rotate(180deg);
+        opacity: 1;
+    }
+    
+    .nav-links .nl-cta {
+        background: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 50%, #3b82f6 100%) !important;
+        color: #fff !important; font-weight: 700;
+        padding: 12px 24px !important; margin-left: 8px;
+        animation: glowPulse 3s ease-in-out infinite;
+        border-radius: 100px; text-decoration: none;
+        font-size: 0.9rem; display: inline-flex;
+        align-items: center; gap: 6px; cursor: pointer;
+        letter-spacing: -0.01em;
+    }
+    .nav-links .nl-cta:hover {
+        transform: translateY(-2px); animation: none;
+        box-shadow: 0 12px 35px rgba(91, 77, 245, 0.5);
+        color: #fff !important;
+    }
+    
+    /* ===== DROPDOWN MENU - FIXED GAP ISSUE ===== */
+    .nav-item.dropdown { position: relative; }
+    
+    /* Invisible bridge - gap fill karne ke liye */
+    .nav-item.dropdown::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        height: 12px;
+        background: transparent;
+        z-index: 999;
+    }
+    
+    .site-dropdown-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        min-width: 230px;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(30px);
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(91, 77, 245, 0.04);
+        list-style: none;
+        margin: 0;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(4px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        z-index: 1000;
+    }
+    
+    .site-dropdown-menu::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 22px;
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.98);
+        border-left: 1px solid rgba(255,255,255,0.6);
+        border-top: 1px solid rgba(255,255,255,0.6);
+        transform: rotate(45deg);
+        border-radius: 2px;
+    }
+    
+    /* SHOW ON HOVER */
+    .nav-item.dropdown:hover > .site-dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    
+    /* KEEP OPEN WHEN HOVERING ON MENU ITSELF */
+    .site-dropdown-menu:hover {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+    
+    .site-dropdown-menu li { list-style: none; margin: 1px 0; }
+    
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #1e1a4a;
+        text-decoration: none;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .dropdown-item i {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.78rem;
+        color: #5b4df5;
+        background: rgba(91, 77, 245, 0.07);
+        border-radius: 6px;
+        transition: all 0.3s;
+    }
+    .dropdown-item:hover {
+        background: rgba(91, 77, 245, 0.08);
+        color: #5b4df5;
+        transform: translateX(3px);
+    }
+    .dropdown-item:hover i {
+        background: linear-gradient(135deg, #5b4df5, #8b5cf6);
+        color: #fff;
+    }
+    .dropdown-divider {
+        height: 1px;
+        background: rgba(99, 90, 200, 0.1);
+        margin: 5px 10px;
+    }
+    
+    /* ===== HAMBURGER ===== */
+    .hamburger {
+        display: none; flex-direction: column; gap: 5px;
+        cursor: pointer;
+        background: rgba(91, 77, 245, 0.05);
+        border: 1px solid rgba(91, 77, 245, 0.12);
+        border-radius: 10px; padding: 10px;
+        transition: all 0.3s;
+    }
+    .hamburger:hover { background: rgba(91,77,245,0.1); border-color: rgba(91,77,245,0.22); }
+    .hamburger span {
+        width: 22px; height: 2px;
+        background: #0d0b2a; border-radius: 2px;
+        transition: all 0.3s; display: block;
+    }
+    
+    /* ===== MOBILE NAV ===== */
+    #mob-nav {
+        display: none; position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        z-index: 998;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+        padding: 90px 20px 30px;
+        transform: translateY(-8px); opacity: 0;
+        transition: all 0.3s; pointer-events: none; overflow-y: auto;
+    }
+    #mob-nav.open {
+        transform: translateY(0); opacity: 1;
+        pointer-events: auto; display: block;
+    }
+    #mob-nav a {
+        display: flex; align-items: center; gap: 12px;
+        padding: 13px 16px; border-radius: 12px;
+        color: #1e1a4a; text-decoration: none;
+        font-size: 0.95rem; font-weight: 600;
+        transition: all 0.2s; margin-bottom: 2px;
+    }
+    #mob-nav a:hover { background: rgba(91,77,245,0.06); color: #5b4df5; }
+    #mob-nav .mob-section-title {
+        font-size: 0.7rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.1em;
+        color: #8b89a8; padding: 14px 16px 6px; margin-top: 4px;
+        border-top: 1px solid rgba(99,90,200,0.08);
+    }
+    #mob-nav .mob-section-title:first-of-type { border-top: none; margin-top: 0; padding-top: 2px; }
+    #mob-nav .mob-cta {
+        background: linear-gradient(135deg, #5b4df5, #8b5cf6, #3b82f6);
+        color: #fff !important; text-align: center; justify-content: center;
+        margin-top: 14px; border-radius: 100px; font-weight: 700;
+        padding: 15px; font-size: 1rem;
+        box-shadow: 0 6px 20px rgba(91,77,245,0.3);
+    }
+    .mob-close {
+        position: absolute; top: 20px; right: 20px;
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(91,77,245,0.08); border: none;
+        font-size: 1.1rem; color: #0d0b2a; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+    }
+    
+    @media (min-width: 992px) {
+        .hamburger { display: none; }
+        #mob-nav { display: none !important; }
+        .desktop-nav { display: flex !important; }
+        .top-bar { display: block; }
+    }
+    @media (max-width: 991px) {
+        .desktop-nav { display: none !important; }
+        .hamburger { display: flex; }
+        .top-bar { display: none; }
+    }
+</style>
+
+<!-- ============================================ -->
+<!-- TOP BAR -->
+<!-- ============================================ -->
+<div class="top-bar">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-0">
+                <a href="mailto:rutechnologies27@gmail.com">
+                    <span class="tb-icon"><i class="fa-solid fa-envelope"></i></span> rutechnologies27@gmail.com
+                </a>
+                <span class="tb-divider"></span>
+                <a href="tel:+919565671751">
+                    <span class="tb-icon"><i class="fa-solid fa-phone"></i></span> +91 95656 71751
+                </a>
+                <span class="tb-divider"></span>
+                <span><span class="tb-icon"><i class="fa-solid fa-clock"></i></span> Mon–Fri, 9am–6pm IST</span>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="margin-right:6px;">✦ Follow Us:</span>
+                <a href="#" class="top-social"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="top-social"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="top-social"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="top-social"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="top-bar-bottom-glow"></div>
+
+<!-- ============================================ -->
+<!-- MAIN NAVIGATION -->
+<!-- ============================================ -->
+<nav id="nav">
+    <div class="container">
+        <div class="nav-inner">
+            <div class="logo-area">
+                <div class="floral-sparkle"></div>
+                <div class="floral-sparkle"></div>
+                <div class="floral-sparkle"></div>
+                <a href="/" class="nav-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+                    R&U Technologys
+                </a>
+            </div>
+            
+            <ul class="nav-links desktop-nav">
+                <li class="nav-item dropdown">
+                    <span class="dropdown-toggle">
+                        Services <span class="dropdown-arrow">▾</span>
+                    </span>
+                    <ul class="site-dropdown-menu">
+                        <li><a href="/services/" class="dropdown-item"><i class="fa-solid fa-layer-group"></i>All Services</a></li>
+                        <li class="dropdown-divider"></li>
+                        <li><a href="/services/web-development/" class="dropdown-item"><i class="fa-solid fa-globe"></i>Web Development</a></li>
+                        <li><a href="/services/mobile-app-development/" class="dropdown-item"><i class="fa-solid fa-mobile-screen-button"></i>Mobile Apps</a></li>
+                        <li><a href="/services/ui-ux-design/" class="dropdown-item"><i class="fa-solid fa-palette"></i>UI/UX Design</a></li>
+                        <li><a href="/services/ecommerce-development/" class="dropdown-item"><i class="fa-solid fa-bag-shopping"></i>E-commerce</a></li>
+                        <li><a href="/services/digital-marketing/" class="dropdown-item"><i class="fa-solid fa-bullhorn"></i>Digital Marketing</a></li>
+                        <li><a href="/services/seo/" class="dropdown-item"><i class="fa-solid fa-magnifying-glass"></i>SEO Services</a></li>
+                        <li><a href="/services/ai-solutions/" class="dropdown-item"><i class="fa-solid fa-brain"></i>AI Solutions</a></li>
+                        <li><a href="/services/cloud-devops/" class="dropdown-item"><i class="fa-solid fa-cloud"></i>Cloud & DevOps</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <span class="dropdown-toggle">
+                        Company <span class="dropdown-arrow">▾</span>
+                    </span>
+                    <ul class="site-dropdown-menu">
+                        <li><a href="/about/" class="dropdown-item"><i class="fa-solid fa-building"></i>About Us</a></li>
+                        <li><a href="/team/" class="dropdown-item"><i class="fa-solid fa-users"></i>Our Team</a></li>
+                        <li><a href="/careers/" class="dropdown-item"><i class="fa-solid fa-briefcase"></i>Careers</a></li>
+                        <li class="dropdown-divider"></li>
+                        <li><a href="/pricing/" class="dropdown-item"><i class="fa-solid fa-tag"></i>Pricing</a></li>
+                        <li><a href="/faq/" class="dropdown-item"><i class="fa-solid fa-circle-quISTion"></i>FAQ</a></li>
+                        <li><a href="/tISTimonials/" class="dropdown-item"><i class="fa-solid fa-star"></i>TISTimonials</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="/contact/" class="nl-cta">Get Started <i class="fa-solid fa-arrow-right fa-xs"></i></a></li>
+            </ul>
+            
+            <button class="hamburger" id="hbg" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ============================================ -->
+<!-- MOBILE NAVIGATION -->
+<!-- ============================================ -->
+<div id="mob-nav">
+    <button class="mob-close" id="mobClose"><i class="fa-solid fa-xmark"></i></button>
+    
+    <div class="mob-section-title">Services</div>
+    <a href="/services/"><i class="fa-solid fa-layer-group"></i> All Services</a>
+    <a href="/services/web-development/"><i class="fa-solid fa-globe"></i> Web Development</a>
+    <a href="/services/mobile-app-development/"><i class="fa-solid fa-mobile-screen-button"></i> Mobile Apps</a>
+    <a href="/services/ui-ux-design/"><i class="fa-solid fa-palette"></i> UI/UX Design</a>
+    <a href="/services/ecommerce-development/"><i class="fa-solid fa-bag-shopping"></i> E-commerce</a>
+    <a href="/services/digital-marketing/"><i class="fa-solid fa-bullhorn"></i> Digital Marketing</a>
+    <a href="/services/seo/"><i class="fa-solid fa-magnifying-glass"></i> SEO Services</a>
+    <a href="/services/ai-solutions/"><i class="fa-solid fa-brain"></i> AI Solutions</a>
+    <a href="/services/cloud-devops/"><i class="fa-solid fa-cloud"></i> Cloud & DevOps</a>
+    
+    <div class="mob-section-title">Company</div>
+    <a href="/about/"><i class="fa-solid fa-building"></i> About Us</a>
+    <a href="/team/"><i class="fa-solid fa-users"></i> Our Team</a>
+    <a href="/careers/"><i class="fa-solid fa-briefcase"></i> Careers</a>
+    <a href="/pricing/"><i class="fa-solid fa-tag"></i> Pricing</a>
+    <a href="/faq/"><i class="fa-solid fa-circle-quISTion"></i> FAQ</a>
+    <a href="/tISTimonials/"><i class="fa-solid fa-star"></i> TISTimonials</a>
+    
+    <a href="/contact/" class="mob-cta">Get Started <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+</div>
+
+<script>
+    (function() {
+        const hbg = document.getElementById('hbg');
+        const mob = document.getElementById('mob-nav');
+        const mobClose = document.getElementById('mobClose');
+        
+        function openMob() {
+            mob.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMob() {
+            mob.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        
+        if (hbg && mob) {
+            hbg.addEventListener('click', (e) => {
+                e.stopPropagation();
+                mob.classList.contains('open') ₹ closeMob() : openMob();
+            });
+        }
+        if (mobClose) mobClose.addEventListener('click', closeMob);
+        if (mob) {
+            mob.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMob));
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMob();
+        });
+        
+        console.log('✅ Header Final Loaded');
+    })();
+</script>
+

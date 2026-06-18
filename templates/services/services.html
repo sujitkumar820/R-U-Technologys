@@ -1,0 +1,563 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R&U Technologys Services — Web Development, Mobile Apps, UI/UX Design, AI Solutions, Cloud & DevOps">
+    <title>Our Services — R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ink: #0d0b2a; --ink2: #1e1a4a; --muted: #5b5a7b; --light: #8b89a8;
+            --border: rgba(99,90,200,0.13); --border2: rgba(99,90,200,0.22);
+            --white: #fff; --snow: #fafbff; --lavender: #f4f2ff;
+            --g1: linear-gradient(135deg, #5b4df5 0%, #8b5cf6 45%, #3b82f6 100%);
+            --s1: 0 2px 12px rgba(91,77,245,.08); --s2: 0 8px 40px rgba(91,77,245,.13);
+            --s3: 0 20px 70px rgba(91,77,245,.17); --s4: 0 32px 100px rgba(91,77,245,.22);
+            --r1: 10px; --r2: 18px; --r3: 26px; --r4: 36px;
+            --fh: 'Bricolage Grotesque', sans-serif; --fi: 'Instrument Serif', serif; --fb: 'DM Sans', sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--fb); color: var(--muted); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: #f0f0ff; } ::-webkit-scrollbar-thumb { background: linear-gradient(#8b5cf6,#5b4df5); border-radius: 10px; }
+        h1,h2,h3,h4,h5,h6 { font-family: var(--fh); color: var(--ink); }
+        
+        /* BADGE */
+        .badge-pill { display:inline-flex;align-items:center;gap:7px;background:rgba(91,77,245,.08);border:1px solid rgba(91,77,245,.18);color:#5b4df5;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px; }
+        .badge-pill i { font-size: .6rem; }
+        
+        /* SECTION TITLE */
+        .sec-title { font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.025em; }
+        .sec-title em { font-family:var(--fi);font-style:italic;font-weight:400;background:var(--g1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        
+        /* BUTTONS */
+        .btn-grad { display:inline-flex;align-items:center;gap:9px;background:var(--g1);color:#fff;font-family:var(--fb);font-size:.92rem;font-weight:600;padding:13px 30px;border-radius:100px;border:none;text-decoration:none;box-shadow:0 8px 28px rgba(91,77,245,.32);transition:all .3s;cursor:pointer; }
+        .btn-grad:hover { transform:translateY(-3px);box-shadow:0 14px 40px rgba(91,77,245,.42);color:#fff; }
+        .btn-ghost { display:inline-flex;align-items:center;gap:9px;background:white;color:var(--ink2);font-family:var(--fb);font-size:.92rem;font-weight:600;padding:12px 28px;border-radius:100px;border:1.5px solid var(--border2);text-decoration:none;box-shadow:var(--s1);transition:all .3s;cursor:pointer; }
+        .btn-ghost:hover { background:var(--lavender);border-color:rgba(91,77,245,.35);transform:translateY(-2px);box-shadow:var(--s2);color:var(--ink2); }
+        
+        /* ============================================ */
+        /* PAGE HEADER */
+        /* ============================================ */
+        .page-header { padding: 160px 0 100px; background: linear-gradient(160deg, #fafbff 0%, #eceaff 55%, #f0f4ff 100%); text-align: center; position: relative; overflow: hidden; }
+        .page-header::before { content: ''; position: absolute; width: 600px; height: 600px; background: rgba(139,92,246,.05); border-radius: 50%; top: -250px; right: -150px; filter: blur(80px); }
+        .page-header::after { content: ''; position: absolute; width: 400px; height: 400px; background: rgba(59,130,246,.04); border-radius: 50%; bottom: -150px; left: -100px; filter: blur(80px); }
+        .page-header h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; margin-bottom: 20px; position: relative; z-index: 1; }
+        .page-header h1 em { font-family: var(--fi); font-style: italic; background: var(--g1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-header p { font-size: 1.1rem; color: var(--muted); max-width: 650px; margin: 0 auto; line-height: 1.8; position: relative; z-index: 1; }
+        
+        /* ============================================ */
+        /* SERVICE CARDS */
+        /* ============================================ */
+        .svc-card { background: #fff; border-radius: var(--r3); border: 1px solid var(--border); transition: all .4s cubic-bezier(0.4,0,0.2,1); overflow: hidden; height: 100%; display: flex; flex-direction: column; position: relative; }
+        .svc-card:hover { transform: translateY(-10px); box-shadow: var(--s4); border-color: rgba(91,77,245,.25); }
+        .svc-card-accent { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--g1); transform: scaleX(0); transform-origin: left; transition: .5s; z-index: 2; }
+        .svc-card:hover .svc-card-accent { transform: scaleX(1); }
+        .svc-card-top { padding: 36px 30px 20px; flex: 1; position: relative; z-index: 1; }
+        .svc-card-icon { width: 68px; height: 68px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 22px; transition: .4s; position: relative; }
+        .svc-card:hover .svc-card-icon { transform: scale(1.1) rotate(-6deg); }
+        .svc-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+        .svc-card p { font-size: .9rem; color: var(--muted); line-height: 1.75; margin: 0; }
+        .svc-features { list-style: none; padding: 0; margin: 18px 0 0; }
+        .svc-features li { font-size: .84rem; color: var(--muted); padding: 6px 0; display: flex; align-items: center; gap: 9px; }
+        .svc-features li i { color: #10b981; font-size: .7rem; flex-shrink: 0; }
+        .svc-card-bottom { padding: 18px 30px; border-top: 1px solid var(--border); background: var(--snow); position: relative; z-index: 1; }
+        .svc-card-bottom a { font-weight: 700; font-size: .84rem; color: #5b4df5; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; transition: .3s; }
+        .svc-card-bottom a:hover { gap: 12px; color: #4338ca; }
+        
+        /* Icon Colors */
+        .ic1{background:linear-gradient(135deg,#ede9fe,#ddd6fe);color:#7c3aed;box-shadow:0 6px 20px rgba(124,58,237,.2)}
+        .ic2{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#2563eb;box-shadow:0 6px 20px rgba(37,99,235,.2)}
+        .ic3{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#be185d;box-shadow:0 6px 20px rgba(190,24,93,.2)}
+        .ic4{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;box-shadow:0 6px 20px rgba(6,95,70,.2)}
+        .ic5{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;box-shadow:0 6px 20px rgba(146,64,14,.2)}
+        .ic6{background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;box-shadow:0 6px 20px rgba(3,105,161,.2)}
+        .svc-card:hover .ic1{box-shadow:0 10px 30px rgba(124,58,237,.35)} .svc-card:hover .ic2{box-shadow:0 10px 30px rgba(37,99,235,.35)}
+        .svc-card:hover .ic3{box-shadow:0 10px 30px rgba(190,24,93,.35)} .svc-card:hover .ic4{box-shadow:0 10px 30px rgba(6,95,70,.35)}
+        .svc-card:hover .ic5{box-shadow:0 10px 30px rgba(146,64,14,.35)} .svc-card:hover .ic6{box-shadow:0 10px 30px rgba(3,105,161,.35)}
+        
+        /* ============================================ */
+        /* STATS */
+        /* ============================================ */
+        .stats-section { padding: 80px 0; background: var(--snow); }
+        .stat-card { text-align: center; padding: 36px 20px; background: #fff; border-radius: var(--r3); border: 1px solid var(--border); transition: .3s; }
+        .stat-card:hover { box-shadow: var(--s2); transform: translateY(-4px); }
+        .stat-icon { width: 50px; height: 50px; border-radius: 14px; background: var(--g1); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; margin: 0 auto 16px; }
+        .stat-num { font-family: var(--fh); font-size: 2.8rem; font-weight: 800; background: var(--g1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .stat-lbl { font-size: .88rem; color: var(--light); margin-top: 8px; font-weight: 500; }
+        
+        /* ============================================ */
+        /* PROCESS TIMELINE */
+        /* ============================================ */
+        .process-section { padding: 100px 0; background: #fff; }
+        .timeline { position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 27px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #5b4df5, #8b5cf6, #3b82f6); border-radius: 2px; }
+        .timeline-item { display: flex; gap: 28px; margin-bottom: 36px; position: relative; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-num { width: 56px; height: 56px; min-width: 56px; border-radius: 50%; background: var(--g1); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--fh); font-weight: 800; font-size: 1.2rem; box-shadow: 0 8px 25px rgba(91,77,245,.3); position: relative; z-index: 1; }
+        .timeline-content { flex: 1; background: var(--snow); border-radius: var(--r2); padding: 26px 28px; border: 1px solid var(--border); transition: .3s; }
+        .timeline-content:hover { box-shadow: var(--s2); border-color: rgba(91,77,245,.25); background: #fff; transform: translateX(4px); }
+        .timeline-content h4 { font-size: 1.08rem; font-weight: 700; margin-bottom: 7px; }
+        .timeline-content p { font-size: .88rem; color: var(--muted); margin: 0; line-height: 1.7; }
+        
+        /* ============================================ */
+        /* TECH PILLS */
+        /* ============================================ */
+        .tech-section { padding: 80px 0; background: var(--snow); }
+        .tech-pill { display: inline-flex; align-items: center; gap: 9px; background: #fff; border: 1px solid var(--border); padding: 12px 20px; border-radius: 100px; font-size: .86rem; font-weight: 600; color: var(--ink2); transition: .3s; margin: 6px; text-decoration: none; }
+        .tech-pill:hover { border-color: rgba(91,77,245,.4); box-shadow: var(--s2); transform: translateY(-3px); color: #5b4df5; }
+        .tech-pill i { font-size: 1.2rem; }
+        
+        /* ============================================ */
+        /* WHY US */
+        /* ============================================ */
+        .why-section { padding: 100px 0; background: #fff; }
+        .why-item { display: flex; align-items: flex-start; gap: 18px; padding: 20px 24px; background: var(--snow); border-radius: var(--r2); border: 1px solid var(--border); transition: .3s; margin-bottom: 14px; }
+        .why-item:hover { box-shadow: var(--s2); border-color: rgba(91,77,245,.2); background: #fff; transform: translateX(4px); }
+        .why-icon { width: 48px; height: 48px; min-width: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+        .why-text h5 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; }
+        .why-text p { font-size: .85rem; color: var(--muted); margin: 0; line-height: 1.6; }
+        .why-image { width: 100%; border-radius: var(--r4); box-shadow: var(--s4); }
+        
+        /* ============================================ */
+        /* TISTIMONIALS */
+        /* ============================================ */
+        .tISTimonial-section { padding: 80px 0; background: var(--snow); }
+        .tst-card { background: #fff; border-radius: var(--r3); padding: 30px; box-shadow: var(--s1); border: 1px solid var(--border); position: relative; }
+        .tst-stars { color: #f59e0b; letter-spacing: 2px; margin-bottom: 14px; }
+        .tst-text { font-size: .92rem; color: var(--muted); line-height: 1.75; font-style: italic; margin-bottom: 18px; }
+        .tst-author { display: flex; align-items: center; gap: 12px; }
+        .tst-av { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--fh); font-weight: 800; color: #fff; font-size: 1rem; }
+        .tst-name { font-weight: 700; color: var(--ink); font-size: .9rem; }
+        .tst-role { font-size: .78rem; color: var(--light); }
+        
+        /* ============================================ */
+        /* FAQ */
+        /* ============================================ */
+        .faq-section { padding: 80px 0; background: #fff; }
+        .faq-card { background: var(--snow); border-radius: var(--r2); border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; transition: .3s; cursor: pointer; }
+        .faq-card:hover { border-color: rgba(91,77,245,.2); }
+        .faq-card.active { background: #fff; box-shadow: var(--s1); border-color: rgba(91,77,245,.25); }
+        .faq-q { padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: var(--ink); font-size: .95rem; user-select: none; }
+        .faq-q i { transition: .3s; color: #5b4df5; font-size: .8rem; }
+        .faq-card.active .faq-q i { transform: rotate(180deg); }
+        .faq-a { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s ease; font-size: .88rem; color: var(--muted); line-height: 1.75; }
+        .faq-card.active .faq-a { max-height: 200px; padding: 0 24px 20px; }
+        
+        /* ============================================ */
+        /* CTA BANNER */
+        /* ============================================ */
+        .cta-banner { background: linear-gradient(135deg, #0d0b2a 0%, #1e1a4a 50%, #312e6b 100%); border-radius: var(--r4); padding: 70px 50px; text-align: center; position: relative; overflow: hidden; }
+        .cta-banner::before { content: ''; position: absolute; width: 450px; height: 450px; background: rgba(139,92,246,.12); border-radius: 50%; top: -120px; right: -100px; filter: blur(60px); }
+        .cta-banner::after { content: ''; position: absolute; width: 350px; height: 350px; background: rgba(59,130,246,.08); border-radius: 50%; bottom: -100px; left: -80px; filter: blur(60px); }
+        .cta-banner h2 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); position: relative; z-index: 1; }
+        .cta-banner h2 em { font-family: var(--fi); font-style: italic; background: linear-gradient(135deg, #8b5cf6, #60a5fa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .cta-banner p { color: rgba(255,255,255,.6); font-size: 1.05rem; max-width: 520px; margin: 18px auto 32px; position: relative; z-index: 1; line-height: 1.75; }
+        .cta-banner .btn-grad { position: relative; z-index: 1; }
+        
+        @media (max-width: 767px) {
+            .page-header { padding: 120px 0 60px; }
+            .timeline::before { left: 19px; }
+            .timeline-item { gap: 18px; }
+            .timeline-num { width: 40px; height: 40px; min-width: 40px; font-size: .9rem; }
+            .cta-banner { padding: 40px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    {% include 'partials/header.html' %}
+
+    <!-- ============================================ -->
+    <!-- PAGE HEADER -->
+    <!-- ============================================ -->
+    <section class="page-header">
+        <div class="container" style="position:relative;z-index:2">
+            <div class="badge-pill mx-auto" data-aos="fade-down"><i class="fa-solid fa-layer-group"></i> What We Offer</div>
+            <h1 data-aos="fade-up" data-aos-delay="100">Services That Drive <em>Real Results</em></h1>
+            <p data-aos="fade-up" data-aos-delay="200">From strategy to deployment, we deliver end-to-end digital solutions tailored to your business goals and market demands.</p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SERVICE CARDS -->
+    <!-- ============================================ -->
+    <section style="padding: 80px 0; background: #fff;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic1"><i class="fa-solid fa-globe"></i></div>
+                            <h3>Web Development</h3>
+                            <p>High-performance, SEO-optimised web applications built with cutting-edge technologies.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> Custom Web Applications</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Progressive Web Apps (PWA)</li>
+                                <li><i class="fa-solid fa-check-circle"></i> API Development & Integration</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/web-development/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic2"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <h3>Mobile App Development</h3>
+                            <p>Stunning cross-platform iOS & Android apps with native performance.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> React Native & Flutter</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Native iOS / Android</li>
+                                <li><i class="fa-solid fa-check-circle"></i> App Store Optimisation</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/mobile-app-development/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic3"><i class="fa-solid fa-palette"></i></div>
+                            <h3>UI/UX Design</h3>
+                            <p>Research-driven, pixel-perfect design systems that users love.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> User Research & TISTing</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Wireframing & Prototyping</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Interactive Mockups</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/ui-ux-design/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic4"><i class="fa-solid fa-bag-shopping"></i></div>
+                            <h3>E-commerce Development</h3>
+                            <p>Conversion-optimised stores built to sell and scale from day one.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> Shopify & WooCommerce</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Custom E-commerce Platforms</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Payment Gateway Integration</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/ecommerce-development/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic5"><i class="fa-solid fa-brain"></i></div>
+                            <h3>AI Solutions</h3>
+                            <p>Intelligent systems leveraging ML and AI to automate business processes.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> Chatbots & Virtual Assistants</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Predictive Analytics</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Natural Language Processing</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/ai-solutions/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="svc-card">
+                        <div class="svc-card-accent"></div>
+                        <div class="svc-card-top">
+                            <div class="svc-card-icon ic6"><i class="fa-solid fa-cloud"></i></div>
+                            <h3>Cloud & DevOps</h3>
+                            <p>Scalable infrastructure with zero-downtime deployments.</p>
+                            <ul class="svc-features">
+                                <li><i class="fa-solid fa-check-circle"></i> AWS / GCP / Azure</li>
+                                <li><i class="fa-solid fa-check-circle"></i> CI/CD Pipelines</li>
+                                <li><i class="fa-solid fa-check-circle"></i> Docker & Kubernetes</li>
+                            </ul>
+                        </div>
+                        <div class="svc-card-bottom">
+                            <a href="/services/cloud-devops/">Explore Service <i class="fa-solid fa-arrow-right fa-xs"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- STATS -->
+    <!-- ============================================ -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-6 col-md-3" data-aos="fade-up">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <div class="stat-num">150+</div>
+                        <div class="stat-lbl">Projects Delivered</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:linear-gradient(135deg,#10b981,#059669);"><i class="fa-solid fa-heart"></i></div>
+                        <div class="stat-num">98%</div>
+                        <div class="stat-lbl">Client Satisfaction</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-num">8+</div>
+                        <div class="stat-lbl">Years Experience</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-num">25+</div>
+                        <div class="stat-lbl">Team Experts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PROCESS TIMELINE -->
+    <!-- ============================================ -->
+    <section class="process-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5" data-aos="fade-right">
+                    <div class="badge-pill"><i class="fa-solid fa-diagram-project"></i> Our Workflow</div>
+                    <h2 class="sec-title mb-3">How We <em>Deliver</em></h2>
+                    <p style="font-size:.97rem;color:var(--muted);line-height:1.75;">A proven, transparent process that ensures quality and timely delivery — every single time.</p>
+                </div>
+                <div class="col-lg-7" data-aos="fade-left">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-num">01</div>
+                            <div class="timeline-content"><h4>Discovery & Strategy</h4><p>We dive deep into your business goals, target audience, and market landscape.</p></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-num">02</div>
+                            <div class="timeline-content"><h4>Design & Prototyping</h4><p>Our designers create wireframes and interactive prototypes based on your feedback.</p></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-num">03</div>
+                            <div class="timeline-content"><h4>Development & TISTing</h4><p>Agile development with weekly updates and rigorous QA throughout.</p></div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-num">04</div>
+                            <div class="timeline-content"><h4>Launch & Support</h4><p>Smooth deployment, monitoring setup, and ongoing maintenance.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- TECHNOLOGY STACK -->
+    <!-- ============================================ -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-microchip"></i> Tech Stack</div>
+                    <h2 class="sec-title">Technologies <em>We Master</em></h2>
+                </div>
+            </div>
+            <div class="text-center" data-aos="fade-up">
+                <span class="tech-pill"><i class="fa-brands fa-react" style="color:#61dafb;"></i> React</span>
+                <span class="tech-pill"><span style="font-weight:800;">▲</span> Next.js</span>
+                <span class="tech-pill"><i class="fa-brands fa-js" style="color:#f7df1e;"></i> TypeScript</span>
+                <span class="tech-pill"><i class="fa-brands fa-node-js" style="color:#339933;"></i> Node.js</span>
+                <span class="tech-pill"><i class="fa-brands fa-python" style="color:#3776ab;"></i> Python</span>
+                <span class="tech-pill"><i class="fa-solid fa-mobile" style="color:#02569b;"></i> Flutter</span>
+                <span class="tech-pill"><i class="fa-brands fa-aws" style="color:#ff9900;"></i> AWS</span>
+                <span class="tech-pill"><i class="fa-brands fa-docker" style="color:#2496ed;"></i> Docker</span>
+                <span class="tech-pill"><i class="fa-solid fa-database" style="color:#336791;"></i> PostgreSQL</span>
+                <span class="tech-pill"><i class="fa-brands fa-figma" style="color:#a259ff;"></i> Figma</span>
+                <span class="tech-pill"><i class="fa-brands fa-git-alt" style="color:#f05032;"></i> Git</span>
+                <span class="tech-pill"><i class="fa-solid fa-fire" style="color:#ffca28;"></i> Firebase</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- WHY CHOOSE US -->
+    <!-- ============================================ -->
+    <section class="why-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="badge-pill"><i class="fa-solid fa-circle-dot"></i> Why Us</div>
+                    <h2 class="sec-title mb-4">Why Clients <em>Choose</em> R&U Technologys</h2>
+                    <div class="why-item">
+                        <div class="why-icon" style="background:linear-gradient(135deg,#5b4df5,#8b5cf6);color:#fff;"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="why-text"><h5>Agile & Fast</h5><p>2-week sprints with continuous delivery and weekly updates.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon" style="background:linear-gradient(135deg,#10b981,#059669);color:#fff;"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="why-text"><h5>Enterprise Security</h5><p>SOC 2 compliant practices with end-to-end encryption.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;"><i class="fa-solid fa-headset"></i></div>
+                        <div class="why-text"><h5>24/7 Support</h5><p>Dedicated account manager & on-call engineers always available.</p></div>
+                    </div>
+                    <div class="why-item">
+                        <div class="why-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="why-text"><h5>Scalable Solutions</h5><p>Architecture designed to grow from MVP to millions of users.</p></div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c₹w=600&h=500&fit=crop" alt="Team Collaboration" class="why-image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- TISTIMONIALS -->
+    <!-- ============================================ -->
+    <section class="tISTimonial-section">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-star"></i> TISTimonials</div>
+                    <h2 class="sec-title">What Clients <em>Say</em></h2>
+                </div>
+            </div>
+            <div class="swiper tst-swiper" data-aos="fade-up">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="tst-card">
+                            <div class="tst-stars">★★★★★</div>
+                            <p class="tst-text">"R&U Technologys transformed our digital presence completely. The platform exceeded all expectations — on time and on budget."</p>
+                            <div class="tst-author">
+                                <div class="tst-av" style="background:linear-gradient(135deg,#5b4df5,#8b5cf6)">S</div>
+                                <div><div class="tst-name">Sarah Chen</div><div class="tst-role">CEO, NovaTech</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tst-card">
+                            <div class="tst-stars">★★★★★</div>
+                            <p class="tst-text">"The mobile app hit 50k downloads in month one. Their attention to UX and performance is world-class."</p>
+                            <div class="tst-author">
+                                <div class="tst-av" style="background:linear-gradient(135deg,#3b82f6,#5b4df5)">M</div>
+                                <div><div class="tst-name">Marcus Williams</div><div class="tst-role">Product Director, HealthFirst</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="tst-card">
+                            <div class="tst-stars">★★★★★</div>
+                            <p class="tst-text">"Their AI expertise helped us automate 60% of workflows. They truly understood our business challenges."</p>
+                            <div class="tst-author">
+                                <div class="tst-av" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">A</div>
+                                <div><div class="tst-name">Aisha Patel</div><div class="tst-role">CTO, DataSphere</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FAQ -->
+    <!-- ============================================ -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-circle-quISTion"></i> FAQ</div>
+                    <h2 class="sec-title">Frequently Asked <em>QuISTions</em></h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q">What is your typical project timeline₹ <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Most projects range from 6-12 weeks depending on complexity. We follow agile methodology with 2-week sprints for consistent delivery and transparent reporting.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q">Do you offer post-launch support₹ <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Yes! We offer 24/7 support and maintenance packages. Every project includes a 30-day warranty period at no extra cost. Extended support plans are available.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q">How do you ensure project security₹ <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">We implement enterprise-grade security including end-to-end encryption, secure authentication, regular security audits, and SOC 2 compliant practices throughout the development lifecycle.</div>
+                    </div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')">
+                        <div class="faq-q">Can you work with our existing team₹ <i class="fa-solid fa-chevron-down"></i></div>
+                        <div class="faq-a">Absolutely! We frequently collaborate with in-house teams. We can augment your team, handle specific modules, or provide end-to-end development — whatever fits your needs.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA BANNER -->
+    <!-- ============================================ -->
+    <section style="padding: 40px 0 100px; background: #fff;">
+        <div class="container">
+            <div class="cta-banner" data-aos="zoom-in">
+                <h2>Ready to Start Your <em>Next Project₹</em></h2>
+                <p>Let's discuss your ideas and create something extraordinary together. Free consultation, no obligation — just results.</p>
+                <a href="/contact/" class="btn-grad"><i class="fa-solid fa-paper-plane"></i> Get Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 700, once: true, offset: 50, easing: 'ease-out-quart' });
+        
+        new Swiper('.tst-swiper', {
+            slidesPerView: 1, spaceBetween: 22, loop: true,
+            autoplay: { delay: 4000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+    </script>
+</body>
+</html>
+
+

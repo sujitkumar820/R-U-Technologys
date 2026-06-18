@@ -1,0 +1,377 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="R&U Technologys AI Solutions — Chatbots, Machine Learning, Predictive Analytics, NLP, Computer Vision">
+    <title>AI Solutions — R&U Technologys</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ink: #0d0b2a; --ink2: #1e1a4a; --muted: #5b5a7b; --light: #8b89a8;
+            --border: rgba(99,90,200,0.13);
+            --white: #fff; --snow: #fafbff;
+            --g-ai: linear-gradient(135deg, #6366f1 0%, #8b5cf6 30%, #06b6d4 70%, #10b981 100%);
+            --g-glow: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #22d3ee 100%);
+            --s1: 0 2px 12px rgba(99,102,241,.08); --s2: 0 8px 40px rgba(99,102,241,.13);
+            --s3: 0 20px 70px rgba(99,102,241,.17); --s4: 0 32px 100px rgba(99,102,241,.22);
+            --r2: 18px; --r3: 26px; --r4: 36px;
+            --fh: 'Bricolage Grotesque', sans-serif; --fi: 'Instrument Serif', serif; --fb: 'DM Sans', sans-serif;
+        }
+        * { margin:0;padding:0;box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:var(--fb);color:var(--muted);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased; }
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-track { background:#eef2ff; } ::-webkit-scrollbar-thumb { background:linear-gradient(#818cf8,#6366f1);border-radius:10px; }
+        h1,h2,h3,h4,h5,h6 { font-family:var(--fh);color:var(--ink); }
+        
+        /* ANIMATIONS */
+        @keyframes floatSlow { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+        @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(1.5)} }
+        @keyframes glowPulse { 0%,100%{box-shadow:0 0 20px rgba(99,102,241,.3)} 50%{box-shadow:0 0 50px rgba(6,182,212,.5)} }
+        @keyframes orbitSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+        @keyframes sparkle { 0%,100%{opacity:0;transform:scale(0)} 50%{opacity:1;transform:scale(1)} }
+        
+        /* BADGE & TITLES */
+        .badge-pill { display:inline-flex;align-items:center;gap:7px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.18);color:#6366f1;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:6px 16px;border-radius:100px;margin-bottom:18px; }
+        .sec-title { font-family:var(--fh);font-size:clamp(1.8rem,3.5vw,2.7rem);font-weight:800;line-height:1.15;color:var(--ink);letter-spacing:-.025em; }
+        .sec-title em { font-family:var(--fi);font-style:italic;font-weight:400;background:var(--g-ai);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        
+        /* BUTTONS */
+        .btn-grad { display:inline-flex;align-items:center;gap:9px;background:var(--g-ai);color:#fff;font-size:.9rem;font-weight:600;padding:13px 28px;border-radius:100px;border:none;text-decoration:none;box-shadow:0 8px 25px rgba(99,102,241,.35);transition:all .3s;cursor:pointer;white-space:nowrap; }
+        .btn-grad:hover { transform:translateY(-3px);box-shadow:0 14px 35px rgba(6,182,212,.45);color:#fff; }
+        .btn-ghost { display:inline-flex;align-items:center;gap:9px;background:white;color:var(--ink2);font-size:.9rem;font-weight:600;padding:12px 26px;border-radius:100px;border:1.5px solid rgba(99,102,241,.22);text-decoration:none;box-shadow:0 2px 12px rgba(99,102,241,.06);transition:all .3s;cursor:pointer;white-space:nowrap; }
+        .btn-ghost:hover { background:#eef2ff;border-color:rgba(99,102,241,.4);transform:translateY(-2px);box-shadow:0 8px 40px rgba(99,102,241,.12);color:var(--ink2); }
+        
+        /* ========== HERO ========== */
+        .ai-hero { padding:160px 0 100px;background:linear-gradient(160deg,#eef2ff 0%,#e0e7ff 25%,#f0fdfa 55%,#ecfeff 100%);position:relative;overflow:hidden; }
+        .ai-hero::before { content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,.08) 0%,transparent 60%);top:-250px;right:-120px;border-radius:50%; }
+        .ai-hero::after { content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(6,182,212,.06) 0%,transparent 60%);bottom:-120px;left:-80px;border-radius:50%; }
+        
+        .hero-badge { display:inline-flex;align-items:center;gap:10px;background:white;border:1px solid rgba(99,102,241,.2);padding:8px 18px;border-radius:100px;font-size:.78rem;font-weight:700;color:#6366f1;letter-spacing:.05em;text-transform:uppercase;margin-bottom:24px;box-shadow:0 4px 15px rgba(99,102,241,.08); }
+        .hero-badge .dot { width:8px;height:8px;background:#06b6d4;border-radius:50%;animation:dotPulse 2s infinite; }
+        
+        .hero-title { font-family:var(--fh);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-.03em;margin-bottom:20px; }
+        .hero-title em { font-family:var(--fi);font-style:italic;background:var(--g-ai);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .hero-desc { font-size:1.05rem;color:var(--muted);max-width:530px;line-height:1.75;margin-bottom:32px; }
+        
+        /* Hero Visual - AI Orb */
+        .hero-visual { position:relative;display:flex;justify-content:center;align-items:center;min-height:420px;padding:20px; }
+        
+        .ai-orb { width:160px;height:160px;border-radius:50%;background:white;position:relative;z-index:3;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(99,102,241,.2),0 0 100px rgba(6,182,212,.1);animation:glowPulse 3s ease-in-out infinite; }
+        .ai-orb-inner { width:100px;height:100px;border-radius:50%;background:var(--g-ai);display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;position:relative; }
+        .ai-orb-inner::after { content:'';position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(99,102,241,.2);animation:orbitSpin 8s linear infinite; }
+        
+        /* Orbiting dots */
+        .orbit-dot { position:absolute;width:10px;height:10px;border-radius:50%;z-index:2;animation:sparkle 2s ease-in-out infinite; }
+        .orbit-dot:nth-child(1){top:10px;left:30px;background:#6366f1;animation-delay:0s;}
+        .orbit-dot:nth-child(2){top:30px;right:20px;background:#06b6d4;animation-delay:.4s;}
+        .orbit-dot:nth-child(3){bottom:20px;left:25px;background:#10b981;animation-delay:.8s;}
+        .orbit-dot:nth-child(4){bottom:40px;right:30px;background:#8b5cf6;animation-delay:1.2s;}
+        .orbit-dot:nth-child(5){top:80px;left:5px;background:#22d3ee;animation-delay:.2s;width:7px;height:7px;}
+        .orbit-dot:nth-child(6){top:50px;right:5px;background:#a78bfa;animation-delay:.6s;width:7px;height:7px;}
+        .orbit-dot:nth-child(7){bottom:60px;left:10px;background:#34d399;animation-delay:1s;width:8px;height:8px;}
+        
+        /* Chat bubble */
+        .ai-chat { position:absolute;background:white;border-radius:16px;box-shadow:0 8px 30px rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.08);padding:12px 16px;z-index:2;max-width:180px; }
+        .ai-chat-1 { top:20px;right:10px;animation:floatSlow 5s ease-in-out infinite; }
+        .ai-chat-1 .chat-text { font-size:.72rem;color:var(--ink);font-weight:600; }
+        .ai-chat-1 .chat-time { font-size:.6rem;color:var(--light);margin-top:2px; }
+        .ai-chat-2 { bottom:60px;left:0;animation:floatSlow 6s ease-in-out infinite 1s; }
+        .ai-chat-2 .chat-text { font-size:.72rem;color:#6366f1;font-weight:600; }
+        .ai-chat-2 .chat-time { font-size:.6rem;color:var(--light);margin-top:2px; }
+        
+        .hero-stats-row { display:flex;gap:28px;flex-wrap:wrap; }
+        .hero-stat { display:flex;align-items:center;gap:10px; }
+        .hs-icon { width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0; }
+        .hs-val { font-family:var(--fh);font-size:1.4rem;font-weight:800;color:var(--ink);line-height:1; }
+        .hs-lbl { font-size:.72rem;color:var(--light);font-weight:500; }
+        
+        /* ========== SERVICE CARDS ========== */
+        .svc-card { background:#fff;border-radius:var(--r3);padding:30px 26px;border:1px solid var(--border);transition:all .4s;height:100%;text-align:center;position:relative;overflow:hidden; }
+        .svc-card:hover { transform:translateY(-8px);box-shadow:var(--s3);border-color:rgba(99,102,241,.2); }
+        .svc-card .svc-glow { position:absolute;top:0;left:0;right:0;height:4px;background:var(--g-ai); }
+        .svc-icon { width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 16px;transition:.4s;position:relative;z-index:1; }
+        .svc-card:hover .svc-icon { transform:scale(1.1) rotate(-5deg); }
+        .svc-card h4 { font-size:1.05rem;font-weight:700;margin-bottom:8px;position:relative;z-index:1; }
+        .svc-card p { font-size:.84rem;color:var(--muted);line-height:1.6;margin:0;position:relative;z-index:1; }
+        
+        /* ========== HOW IT WORKS ========== */
+        .hiw-card { background:#fff;border-radius:var(--r3);padding:28px 24px;border:1px solid var(--border);text-align:center;transition:all .4s;height:100%;position:relative; }
+        .hiw-card:hover { transform:translateY(-6px);box-shadow:var(--s2);border-color:rgba(99,102,241,.2); }
+        .hiw-num { width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:1.2rem;color:#fff;margin:0 auto 14px; }
+        .hiw-card h5 { font-size:.9rem;font-weight:700;margin-bottom:6px; }
+        .hiw-card p { font-size:.8rem;color:var(--muted);line-height:1.5;margin:0; }
+        
+        /* ========== PRICING ========== */
+        .price-card { background:#fff;border-radius:var(--r3);padding:32px 26px;border:1px solid var(--border);text-align:center;transition:all .4s;height:100%;position:relative;overflow:hidden; }
+        .price-card:hover { transform:translateY(-6px);box-shadow:var(--s3); }
+        .price-card.featured { border-color:rgba(99,102,241,.25);box-shadow:0 8px 35px rgba(99,102,241,.12); }
+        .price-card.featured::before { content:'Popular';position:absolute;top:12px;right:-28px;background:var(--g-ai);color:#fff;font-size:.6rem;font-weight:700;padding:4px 30px;transform:rotate(45deg); }
+        .price-icon { width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 14px; }
+        .price-amount { font-family:var(--fh);font-size:2.4rem;font-weight:800;color:var(--ink); }
+        .price-period { font-size:.75rem;color:var(--light);margin-bottom:20px; }
+        .price-features { list-style:none;padding:0;margin:0 0 22px;text-align:left; }
+        .price-features li { padding:6px 0;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:7px; }
+        .price-features li i { color:#10b981;font-size:.6rem; }
+        
+        /* ========== FAQ ========== */
+        .faq-card { background:var(--snow);border-radius:var(--r2);border:1px solid var(--border);margin-bottom:8px;overflow:hidden;cursor:pointer;transition:.3s; }
+        .faq-card:hover { border-color:rgba(99,102,241,.15); }
+        .faq-card.active { background:#fff;box-shadow:var(--s1);border-color:rgba(99,102,241,.2); }
+        .faq-q { padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink);font-size:.9rem;user-select:none; }
+        .faq-q i { transition:.3s;color:#6366f1;font-size:.7rem; }
+        .faq-card.active .faq-q i { transform:rotate(180deg); }
+        .faq-a { padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:.83rem;color:var(--muted);line-height:1.65; }
+        .faq-card.active .faq-a { max-height:180px;padding:0 20px 16px; }
+        
+        /* ========== CTA ========== */
+        .cta-banner { background:linear-gradient(135deg,#312e81 0%,#4338ca 40%,#0e7490 100%);border-radius:var(--r4);padding:56px 40px;text-align:center;position:relative;overflow:hidden; }
+        .cta-banner::before { content:'';position:absolute;width:350px;height:350px;background:rgba(129,140,248,.15);border-radius:50%;top:-100px;right:-80px;filter:blur(60px); }
+        .cta-banner::after { content:'';position:absolute;width:250px;height:250px;background:rgba(6,182,212,.1);border-radius:50%;bottom:-80px;left:-60px;filter:blur(50px); }
+        .cta-banner h2 { color:#fff;font-size:clamp(1.7rem,3vw,2.5rem);position:relative;z-index:1; }
+        .cta-banner h2 em { font-family:var(--fi);font-style:italic;background:linear-gradient(135deg,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent; }
+        .cta-banner p { color:rgba(255,255,255,.6);font-size:.95rem;max-width:450px;margin:14px auto 24px;position:relative;z-index:1;line-height:1.65; }
+        .btn-outline-white { display:inline-flex;align-items:center;gap:9px;background:transparent;color:#fff;font-size:.88rem;font-weight:600;padding:12px 26px;border-radius:100px;border:2px solid rgba(255,255,255,.3);text-decoration:none;transition:all .3s;white-space:nowrap; }
+        .btn-outline-white:hover { background:#fff;color:#312e81;border-color:#fff;transform:translateY(-2px); }
+        
+        @media (max-width:991px) { .ai-hero { padding:130px 0 60px; } .hero-visual { min-height:350px; } .ai-orb { width:130px;height:130px; } .ai-orb-inner { width:80px;height:80px;font-size:2rem; } }
+        @media (max-width:767px) { .ai-hero { padding:110px 0 40px; } .hero-visual { min-height:280px;margin-top:20px; } .ai-orb { width:110px;height:110px; } .ai-orb-inner { width:65px;height:65px;font-size:1.6rem; } .cta-banner { padding:36px 22px; } }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    {% include 'partials/header.html' %}
+
+    <!-- ============================================ -->
+    <!-- HERO -->
+    <!-- ============================================ -->
+    <section class="ai-hero">
+        <div class="container" style="position:relative;z-index:5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="800">
+                    <div class="hero-badge"><span class="dot"></span>Intelligent Automation</div>
+                    <h1 class="hero-title">Build Smarter With <em>AI</em></h1>
+                    <p class="hero-desc">Custom AI solutions — chatbots, predictive analytics, NLP, and computer vision — that automate workflows, boost efficiency, and unlock new growth.</p>
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+                        <a href="/contact/" class="btn-grad"><i class="fa-solid fa-wand-magic-sparkles"></i> Explore AI Solutions</a>
+                        <a href="#how-it-works" class="btn-ghost"><i class="fa-solid fa-circle-info"></i> How It Works</a>
+                    </div>
+                    <div class="hero-stats-row">
+                        <div class="hero-stat">
+                            <div class="hs-icon" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#6366f1;"><i class="fa-solid fa-bolt"></i></div>
+                            <div><div class="hs-val">60%</div><div class="hs-lbl">Faster Workflows</div></div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hs-icon" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);color:#0d9488;"><i class="fa-solid fa-chart-line"></i></div>
+                            <div><div class="hs-val">3x</div><div class="hs-lbl">Productivity Boost</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="hero-visual">
+                        <!-- Chat bubbles -->
+                        <div class="ai-chat ai-chat-1">
+                            <div class="chat-text">🤖 How can I help you today₹</div>
+                            <div class="chat-time">Just now</div>
+                        </div>
+                        <div class="ai-chat ai-chat-2">
+                            <div class="chat-text">✨ I've analysed your data — sales are up 35%!</div>
+                            <div class="chat-time">2 min ago</div>
+                        </div>
+                        
+                        <!-- AI Orb -->
+                        <div class="ai-orb">
+                            <!-- Orbiting dots -->
+                            <div class="orbit-dot"></div><div class="orbit-dot"></div><div class="orbit-dot"></div>
+                            <div class="orbit-dot"></div><div class="orbit-dot"></div><div class="orbit-dot"></div>
+                            <div class="orbit-dot"></div>
+                            
+                            <div class="ai-orb-inner">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SERVICES -->
+    <!-- ============================================ -->
+    <section style="padding:80px 0;background:#fff;">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7">
+                    <div class="badge-pill mx-auto"><i class="fa-solid fa-microchip"></i> Core Services</div>
+                    <h2 class="sec-title">AI <em>Capabilities</em></h2>
+                    <p style="font-size:.93rem;color:var(--muted);margin-top:12px;">Cutting-edge AI technologies tailored to solve real business problems.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="svc-card">
+                        <div class="svc-glow"></div>
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#6366f1;"><i class="fa-solid fa-robot"></i></div>
+                        <h4>AI Chatbots</h4><p>24/7 customer support, lead qualification, and engagement automation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="svc-card">
+                        <div class="svc-glow"></div>
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);color:#0d9488;"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h4>Predictive Analytics</h4><p>Forecast trends, customer behavior, and business outcomes with ML.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="svc-card">
+                        <div class="svc-glow"></div>
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#db2777;"><i class="fa-solid fa-language"></i></div>
+                        <h4>NLP & Text AI</h4><p>Sentiment analysis, document processing, and content generation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="svc-card">
+                        <div class="svc-glow"></div>
+                        <div class="svc-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;"><i class="fa-solid fa-eye"></i></div>
+                        <h4>Computer Vision</h4><p>Image recognition, object detection, and visual quality inspection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HOW IT WORKS -->
+    <!-- ============================================ -->
+    <section id="how-it-works" style="padding:80px 0;background:var(--snow);">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-diagram-project"></i> Process</div><h2 class="sec-title">How We <em>Build</em> AI</h2></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="hiw-card">
+                        <div class="hiw-num" style="background:linear-gradient(135deg,#6366f1,#818cf8);">01</div>
+                        <h5>Discovery</h5><p>Identify the problem AI can solve and define success metrics.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hiw-card">
+                        <div class="hiw-num" style="background:linear-gradient(135deg,#06b6d4,#22d3ee);">02</div>
+                        <h5>Data & Training</h5><p>Collect, clean, and prepare data to train custom ML models.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hiw-card">
+                        <div class="hiw-num" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);">03</div>
+                        <h5>Integration</h5><p>Deploy AI into your existing systems via APIs and microservices.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hiw-card">
+                        <div class="hiw-num" style="background:linear-gradient(135deg,#10b981,#34d399);">04</div>
+                        <h5>Optimize & Scale</h5><p>Monitor performance, retrain models, and scale as you grow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- PRICING -->
+    <!-- ============================================ -->
+    <section style="padding:80px 0;background:#fff;">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-tag"></i> Pricing</div><h2 class="sec-title">AI <em>Packages</em></h2></div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="0">
+                    <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+<div class="price-card">
+                        <div class="price-icon" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#6366f1;"><i class="fa-solid fa-seedling"></i></div>
+                        <h4>AI Starter</h4><div class="price-amount">₹8,30,000</div><div class="price-period">Starting from</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> Custom Chatbot</li><li><i class="fa-solid fa-check-circle"></i> Basic ML Model</li><li><i class="fa-solid fa-check-circle"></i> API Integration</li><li><i class="fa-solid fa-check-circle"></i> 3 Months Support</li></ul>
+                        <a href="/contact/" class="btn-ghost w-100">Get Quote</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="price-card featured">
+                        <div class="price-icon" style="background:var(--g-ai);color:#fff;"><i class="fa-solid fa-rocket"></i></div>
+                        <h4>AI Professional</h4><div class="price-amount">₹29,05,000</div><div class="price-period">Starting from</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> Advanced ML Pipeline</li><li><i class="fa-solid fa-check-circle"></i> NLP / Computer Vision</li><li><i class="fa-solid fa-check-circle"></i> Custom Dashboard</li><li><i class="fa-solid fa-check-circle"></i> 6 Months Support</li></ul>
+                        <a href="/contact/" class="btn-grad w-100">Get Quote</a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="logo-icon"><i class="fa-solid fa-cubes"></i></div>
+<div class="price-card">
+                        <div class="price-icon" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);color:#0d9488;"><i class="fa-solid fa-building"></i></div>
+                        <h4>Enterprise AI</h4><div class="price-amount">Custom</div><div class="price-period">Tailored pricing</div>
+                        <ul class="price-features"><li><i class="fa-solid fa-check-circle"></i> Full AI Suite</li><li><i class="fa-solid fa-check-circle"></i> Dedicated AI Team</li><li><i class="fa-solid fa-check-circle"></i> On-Premise / Cloud</li><li><i class="fa-solid fa-check-circle"></i> Ongoing R&D</li></ul>
+                        <a href="/contact/" class="btn-ghost w-100">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FAQ -->
+    <!-- ============================================ -->
+    <section style="padding:70px 0;background:var(--snow);">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5" data-aos="fade-up">
+                <div class="col-lg-7"><div class="badge-pill mx-auto"><i class="fa-solid fa-circle-quISTion"></i> FAQ</div><h2 class="sec-title">Common <em>QuISTions</em></h2></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">Do I need data to get started₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">We can work with your data or help collect and structure what's needed for AI models.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">How long does AI development take₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Chatbots: 4-6 weeks. ML models: 8-16 weeks. Complex systems: 16+ weeks.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">Can AI integrate with our tools₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">Yes! APIs and connectors for CRM, ERP, and any custom platform.</div></div>
+                    <div class="faq-card" onclick="this.classList.toggle('active')"><div class="faq-q">What tech stack do you use₹ <i class="fa-solid fa-chevron-down"></i></div><div class="faq-a">TensorFlow, PyTorch, OpenAI, Hugging Face, LangChain — chosen per project.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA BANNER -->
+    <!-- ============================================ -->
+    <section style="padding:20px 0 80px;background:#fff;">
+        <div class="container">
+            <div class="cta-banner" data-aos="zoom-in">
+                <h2>Ready to <em>Automate</em> Your Business₹</h2>
+                <p>Let's build intelligent AI solutions that cut costs and give you a competitive edge.</p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center" style="position:relative;z-index:1;">
+                    <a href="/contact/" class="btn-grad"><i class="fa-solid fa-wand-magic-sparkles"></i> Start Your AI Project</a>
+                    <a href="/contact/" class="btn-outline-white"><i class="fa-solid fa-phone"></i> Schedule Call</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    {% include 'partials/footer.html' %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration:700, once:true, offset:50, easing:'ease-out-quart' });
+    </script>
+</body>
+</html>
+
+
+
+
+
